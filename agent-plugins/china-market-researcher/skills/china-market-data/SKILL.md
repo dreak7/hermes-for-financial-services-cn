@@ -14,9 +14,9 @@ description: Query A-share and Chinese financial market data via multiple data s
 - 密钥申请：https://aifinmarket.wind.com.cn/#/home
 
 ### Tier 1 — 同花顺 iFind（付费精确数据）
-- 覆盖：股票、基金、宏观经济、新闻公告、债券、港美股、指数板块
-- MCP 服务：`ifind-mcp`（需 `IFIND_AUTH_TOKEN` 密钥）
-- 优势：精确财务数据、一致预期、ESG评级、债券详情、港美股、宏观行业指标
+- 覆盖：股票、基金、宏观经济、新闻公告、债券、港美股、指数板块、期货期权、工商企业及法律信息
+- MCP 服务：`ifind-mcp`（需 `IFIND_AUTH_TOKEN` 密钥；可选 `IFIND_AGENT_NAME` 标识宿主 Agent）
+- 优势：精确财务数据、一致预期、ESG评级、债券详情、港美股、宏观行业指标、日内高频行情、企业风险与法律检索
 - 并发限制：免费版 2/s，个人版 5/s，企业版 10/s
 
 ### Tier 2 — AkShare（免费开源数据）
@@ -34,9 +34,9 @@ description: Query A-share and Chinese financial market data via multiple data s
 |------|---------------|---------------------|----------------------|
 | 股票财务报表（利润表/资产负债表） | `wind_get_stock_fundamentals` | `ifind_get_stock_financials` | `get_financials` |
 | 股票基本面/行情 | `wind_get_stock_basicinfo` | `ifind_get_stock_info` | `get_stock_info` / `get_quote` |
-| 股票行情快照（实时行情） | `wind_get_stock_price_indicators` | `ifind_get_stock_info` | `get_quote` |
-| 股票K线（OHLCV历史） | `wind_get_stock_kline` | — | `get_historical_data` |
-| 股票技术指标 | `wind_get_stock_technicals` | — | — |
+| 股票行情快照（实时行情） | `wind_get_stock_price_indicators` | `ifind_stock_highfreq_quotes` | `get_quote` |
+| 股票K线（OHLCV历史） | `wind_get_stock_kline` | `ifind_get_stock_performance` | `get_historical_data` |
+| 股票技术指标 | `wind_get_stock_technicals` | `ifind_get_stock_performance` | — |
 | 智能选股 | `wind_search_stocks` | `ifind_search_stocks` | `search_stock`（仅关键词） |
 | 股东/股本结构 | `wind_get_stock_equity_holders` | `ifind_get_stock_shareholders` | — |
 | 一致预期/估值 | `wind_get_stock_consensus` | — | — |
@@ -77,7 +77,9 @@ description: Query A-share and Chinese financial market data via multiple data s
 |------|---------|
 | `ifind_search_stocks` | 自然语言智能选股 |
 | `ifind_get_stock_summary` | 股票信息摘要 |
-| `ifind_get_stock_info` | 基本资料 / 日频行情 / 技术指标 |
+| `ifind_get_stock_info` | 基本资料 |
+| `ifind_get_stock_performance` | 日频行情 / 技术指标 |
+| `ifind_stock_highfreq_quotes` | 实时快照 / 日内高频序列 |
 | `ifind_get_stock_shareholders` | 股本结构与股东 |
 | `ifind_get_stock_financials` | 财务数据与指标 |
 | `ifind_get_risk_indicators` | 风险定量指标 |
@@ -95,6 +97,7 @@ description: Query A-share and Chinese financial market data via multiple data s
 | `ifind_get_fund_portfolio` | 基金持仓明细 |
 | `ifind_get_fund_financials` | 基金财务指标 |
 | `ifind_get_fund_company_info` | 基金公司信息 |
+| `ifind_fund_highfreq_quotes` | 基金实时快照 / 日内高频序列 |
 
 ### 宏观经济 / 行业经济指标
 
@@ -119,6 +122,7 @@ description: Query A-share and Chinese financial market data via multiple data s
 | `ifind_bond_market_data` | 债券行情与估值 |
 | `ifind_bond_financial_data` | 发债主体财务 |
 | `ifind_bond_special_data` | 可转债/信用债特殊条款 |
+| `ifind_bond_highfreq_quotes` | 交易所债券实时快照 / 日内高频序列 |
 
 ### 港美股
 
@@ -136,6 +140,37 @@ description: Query A-share and Chinese financial market data via multiple data s
 |------|---------|
 | `ifind_index_data` | 指数行情 / 技术指标 / 估值 |
 | `ifind_sector_data` | 板块行情 / 成分股分析 |
+| `ifind_index_highfreq_quotes` | 指数实时快照 / 日内高频序列 |
+
+### 期货期权
+
+| Tool | Purpose |
+|------|---------|
+| `ifind_future_profile` | 期货期权合约与标的基本资料 |
+| `ifind_future_quotes` | 日频行情、技术指标与持仓数据 |
+
+### 工商企业（快查）
+
+| Tool | Purpose |
+|------|---------|
+| `ifind_kuaicha_tool_discover` | 按简短能力描述发现企业数据接口 |
+| `ifind_kuaicha_tool_call` | 按 discover 返回的 tool_id 和 JSON 参数查询 |
+
+企业查询遵循“先 discover、后 call”；只有简称时先归一为企业 orgid / creditcode。
+
+### 法律信息
+
+| Tool | Purpose |
+|------|---------|
+| `ifind_case_search` / `ifind_case_browser` | 司法案例检索与裁判文书阅读 |
+| `ifind_legal_article_search` / `ifind_law_content_visit` | 法条检索与法规全文阅读 |
+| `ifind_webpage_search` / `ifind_webpage_visit` | 官方网页搜索与阅读 |
+
+### 高频行情参数
+
+- `data_mode` 必须显式传 `real_time` 或 `highfreq`；高频周期支持 1/3/5/10/15/30/60 分钟。
+- `symbols` 和 `indicators` 均使用英文逗号分隔，单次各最多 10 个。
+- 高频仅覆盖交易日日内数据；历史日频行情使用各领域的日频工具。
 
 ---
 

@@ -101,6 +101,21 @@ class InputValidationTest(unittest.TestCase):
         self.assertIn("error", bad_dates)
         post.assert_not_called()
 
+    def test_ifind_registers_official_v15_endpoints(self):
+        self.assertNotIn("finance", ifind.SERVER_URLS)
+        self.assertEqual(
+            ifind.SERVER_URLS["future"],
+            "https://api-mcp.51ifind.com:8643/ds-mcp-servers/hexin-ifind-ds-futures-mcp",
+        )
+        self.assertEqual(
+            ifind.SERVER_URLS["enterprise"],
+            "https://api-mcp.51ifind.com:8643/ds-mcp-servers/kuaicha-enterprise-mcp",
+        )
+        self.assertEqual(
+            ifind.SERVER_URLS["law"],
+            "https://api-mcp.51ifind.com:8643/ds-mcp-servers/hexin-law-mcp",
+        )
+
     def test_wind_rejects_invalid_windcode_date_and_top_k(self):
         with (
             patch.object(wind, "API_KEY", "token"),

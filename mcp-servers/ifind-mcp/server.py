@@ -1,7 +1,7 @@
 """iFind MCP Server — 同花顺 iFind 金融数据 MCP 代理。
 
 将同花顺 iFind 远程 MCP 服务封装为本地 FastMCP 服务器，提供股票、基金、
-宏观经济、新闻公告、债券、港美股和指数板块数据。
+宏观经济、新闻公告、债券、港美股、指数板块、期货期权、工商企业和法律数据。
 
 Usage:
     python server.py                              # stdio (本地)
@@ -9,10 +9,12 @@ Usage:
 
 Env:
     IFIND_AUTH_TOKEN  — iFind MCP 密钥（优先于 mcp_config.json）
+    IFIND_AGENT_NAME  — 随请求发送的 Agent 名称（可选）
 """
 
 import argparse
 import json
+import math
 import os
 import sys
 import time
@@ -36,7 +38,7 @@ except ImportError:
 
 server = FastMCP(
     "ifind-mcp",
-    instructions="同花顺 iFind 金融数据 — 股票/基金/宏观/新闻/债券/港美股/指数板块",
+    instructions="同花顺 iFind 金融数据 — 股票/基金/宏观/新闻/债券/港美股/指数/期货/工商/法律",
 )
 
 # ---------------------------------------------------------------------------
@@ -57,6 +59,7 @@ def _load_auth_token() -> str:
     return ""
 
 AUTH_TOKEN = _load_auth_token()
+AGENT_NAME = os.environ.get("IFIND_AGENT_NAME", "").strip()
 BASE_URL = "https://api-mcp.51ifind.com:8643/ds-mcp-servers"
 
 # Custom SSL adapter for compatibility with iFind API (Python 3.12+ SSL fix)
@@ -79,6 +82,9 @@ SERVER_URLS = {
     "bond":         f"{BASE_URL}/hexin-ifind-ds-bond-mcp",
     "global_stock": f"{BASE_URL}/hexin-ifind-ds-global-stock-mcp",
     "index":        f"{BASE_URL}/hexin-ifind-ds-index-mcp",
+    "future":       f"{BASE_URL}/hexin-ifind-ds-futures-mcp",
+    "enterprise":   f"{BASE_URL}/kuaicha-enterprise-mcp",
+    "law":          f"{BASE_URL}/hexin-law-mcp",
 }
 
 # ---------------------------------------------------------------------------
@@ -106,6 +112,7 @@ def _headers(server_type: Optional[str] = None) -> dict:
         "Content-Type": "application/json",
         "Accept": "application/json, text/event-stream",
         "Authorization": AUTH_TOKEN,
+        "User-Agent": AGENT_NAME,
     }
     if server_type and server_type in _sessions:
         h["Mcp-Session-Id"] = _sessions[server_type]
@@ -165,6 +172,53 @@ def _init_session(server_type: str) -> None:
         _sessions[server_type] = session_id
 
 
+BLOCKED_KEYS = {"__proto__", "prototype", "constructor"}
+HIGHFREQ_INTERVALS = {1, 3, 5, 10, 15, 30, 60}
+
+
+def _validate_json_value(value: Any) -> None:
+    if value is None:
+        return
+    if isinstance(value, list):
+        for item in value:
+            _validate_json_value(item)
+        return
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in BLOCKED_KEYS:
+                raise ValueError("输入包含禁止字段")
+            _validate_json_value(item)
+        return
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("输入包含非法数值")
+    if not isinstance(value, (str, int, float, bool)):
+        raise ValueError("输入包含不支持的值类型")
+
+
+def _validate_highfreq(symbols: str, indicators: str, data_mode: str, interval: int) -> Optional[str]:
+    symbol_items = [item.strip() for item in symbols.split(",") if item.strip()]
+    indicator_items = [item.strip() for item in indicators.split(",") if item.strip()]
+    if not 1 <= len(symbol_items) <= 10:
+        return "symbols 必须包含 1 到 10 个主体"
+    if not 1 <= len(indicator_items) <= 10:
+        return "indicators 必须包含 1 到 10 个指标"
+    if data_mode not in {"real_time", "highfreq"}:
+        return "data_mode 仅支持 real_time 或 highfreq"
+    if data_mode == "highfreq" and interval not in HIGHFREQ_INTERVALS:
+        return "interval 仅支持 1/3/5/10/15/30/60 分钟"
+    return None
+
+
+def _highfreq(server_type: str, tool_name: str, symbols: str, indicators: str, data_mode: str, interval: int) -> str:
+    error = _validate_highfreq(symbols, indicators, data_mode, interval)
+    if error:
+        return json.dumps({"error": error}, ensure_ascii=False)
+    params: dict[str, Any] = {"symbols": symbols, "indicators": indicators, "data_mode": data_mode}
+    if data_mode == "highfreq":
+        params["interval"] = interval
+    return _call_ifind(server_type, tool_name, params)
+
+
 def _call_ifind(server_type: str, tool_name: str, arguments: dict) -> str:
     """Proxy a tool call to the iFind remote MCP and return JSON string."""
     if not AUTH_TOKEN:
@@ -174,6 +228,13 @@ def _call_ifind(server_type: str, tool_name: str, arguments: dict) -> str:
         )
     if server_type not in SERVER_URLS:
         return json.dumps({"error": f"未知服务类型: {server_type}"}, ensure_ascii=False)
+    try:
+        if not isinstance(arguments, dict):
+            raise ValueError("输入必须是 JSON 对象")
+        _validate_json_value(arguments)
+        json.dumps(arguments, allow_nan=False)
+    except (TypeError, ValueError) as e:
+        return json.dumps({"error": str(e)}, ensure_ascii=False)
     if "size" in arguments and not 1 <= arguments["size"] <= 50:
         return json.dumps({"error": "size 必须在 1 到 50 之间"}, ensure_ascii=False)
     if "market" in arguments and arguments["market"] not in {"港股", "美股"}:
@@ -235,6 +296,18 @@ def ifind_get_stock_info(query: str) -> str:
         query: 股票简称 + 指标 + 时间，如 "格力电器上市时间" 或 "三花智控近5日涨跌幅"
     """
     return _call_ifind("stock", "get_stock_info", {"query": query})
+
+
+@server.tool()
+def ifind_get_stock_performance(query: str) -> str:
+    """查询股票日频行情与技术指标。query 为股票简称、指标和时间。"""
+    return _call_ifind("stock", "get_stock_performance", {"query": query})
+
+
+@server.tool()
+def ifind_stock_highfreq_quotes(symbols: str, indicators: str, data_mode: str, interval: int = 1) -> str:
+    """查询 A 股实时快照或日内高频序列，单次最多 10 个主体和指标。"""
+    return _highfreq("stock", "stock_highfreq_quotes", symbols, indicators, data_mode, interval)
 
 
 @server.tool()
@@ -361,6 +434,12 @@ def ifind_get_fund_company_info(query: str) -> str:
     return _call_ifind("fund", "get_fund_company_info", {"query": query})
 
 
+@server.tool()
+def ifind_fund_highfreq_quotes(symbols: str, indicators: str, data_mode: str, interval: int = 1) -> str:
+    """查询公募基金实时快照或日内高频序列。"""
+    return _highfreq("fund", "fund_highfreq_quotes", symbols, indicators, data_mode, interval)
+
+
 # ---------------------------------------------------------------------------
 # EDB (macro / industry) tools
 # ---------------------------------------------------------------------------
@@ -485,6 +564,12 @@ def ifind_bond_special_data(query: str) -> str:
     return _call_ifind("bond", "bond_special_data", {"query": query})
 
 
+@server.tool()
+def ifind_bond_highfreq_quotes(symbols: str, indicators: str, data_mode: str, interval: int = 1) -> str:
+    """查询交易所债券实时快照或日内高频序列，不含银行间经纪商报价。"""
+    return _highfreq("bond", "bond_highfreq_quotes", symbols, indicators, data_mode, interval)
+
+
 # ---------------------------------------------------------------------------
 # Global stock (HK/US) tools
 # ---------------------------------------------------------------------------
@@ -562,6 +647,121 @@ def ifind_sector_data(query: str) -> str:
         query: 板块名称 + 时间 + 指标，如 "医疗设备板块的成分股个数及过去5日平均涨跌幅"
     """
     return _call_ifind("index", "sector_data", {"query": query})
+
+
+@server.tool()
+def ifind_index_highfreq_quotes(symbols: str, indicators: str, data_mode: str, interval: int = 1) -> str:
+    """查询指数实时快照或日内高频序列。"""
+    return _highfreq("index", "index_highfreq_quotes", symbols, indicators, data_mode, interval)
+
+
+# ---------------------------------------------------------------------------
+# Futures / options tools
+# ---------------------------------------------------------------------------
+
+@server.tool()
+def ifind_future_profile(query: str) -> str:
+    """查询期货期权合约及标的基本资料。"""
+    return _call_ifind("future", "future_profile", {"query": query})
+
+
+@server.tool()
+def ifind_future_quotes(query: str) -> str:
+    """查询期货期权日频行情、技术指标和持仓指标。"""
+    return _call_ifind("future", "future_quotes", {"query": query})
+
+
+# ---------------------------------------------------------------------------
+# Enterprise tools
+# ---------------------------------------------------------------------------
+
+@server.tool()
+def ifind_kuaicha_tool_discover(query: str) -> str:
+    """按简短中文能力描述发现快查企业数据接口，不传企业名称或完整问句。"""
+    return _call_ifind("enterprise", "kuaicha_tool_discover", {"query": query})
+
+
+@server.tool()
+def ifind_kuaicha_tool_call(tool_id: str, params_to_tool: str) -> str:
+    """按 discover 返回的 tool_id 和 JSON 对象字符串调用快查企业接口。"""
+    try:
+        nested = json.loads(params_to_tool)
+        if not isinstance(nested, dict):
+            raise ValueError("params_to_tool 必须是 JSON 对象字符串")
+        _validate_json_value(nested)
+        json.dumps(nested, allow_nan=False)
+    except (json.JSONDecodeError, TypeError, ValueError) as e:
+        return json.dumps({"error": f"params_to_tool 无效: {e}"}, ensure_ascii=False)
+    return _call_ifind("enterprise", "kuaicha_tool_call", {
+        "tool_id": tool_id,
+        "params_to_tool": params_to_tool,
+    })
+
+
+# ---------------------------------------------------------------------------
+# Legal information tools
+# ---------------------------------------------------------------------------
+
+@server.tool()
+def ifind_case_search(query: list[str], area: Optional[list[str]] = None,
+                      time: Optional[list[str]] = None, size: int = 5) -> str:
+    """检索司法案例，query 为 2-3 组完整检索语句，结果需核验相似度。"""
+    if not 2 <= len(query) <= 3 or any(not isinstance(item, str) or not item.strip() for item in query):
+        return json.dumps({"error": "query 必须包含 2 到 3 组非空检索语句"}, ensure_ascii=False)
+    params: dict[str, Any] = {"query": query, "size": size}
+    if area:
+        params["area"] = area
+    if time:
+        params["time"] = time
+    return _call_ifind("law", "case_search", params)
+
+
+@server.tool()
+def ifind_case_browser(case_number: str = "", case_name: str = "") -> str:
+    """按完整案号优先、案件名称辅助浏览单个裁判文书。"""
+    if not case_number and not case_name:
+        return json.dumps({"error": "case_number 和 case_name 至少提供一个"}, ensure_ascii=False)
+    params = {key: value for key, value in {
+        "case_number": case_number, "case_name": case_name,
+    }.items() if value}
+    return _call_ifind("law", "case_browser", params)
+
+
+@server.tool()
+def ifind_legal_article_search(query: str = "", law_name: str = "", item: str = "",
+                               status: str = "", size: int = 5) -> str:
+    """检索法律法规与法条，支持语义、法规名和条文编号组合查询。"""
+    if not query and not law_name:
+        return json.dumps({"error": "query 和 law_name 至少提供一个"}, ensure_ascii=False)
+    params = {key: value for key, value in {
+        "query": query, "law_name": law_name, "item": item,
+        "status": status, "size": size,
+    }.items() if value}
+    return _call_ifind("law", "legal_article_search", params)
+
+
+@server.tool()
+def ifind_law_content_visit(law_id: str, goal: str, max_length: int = 10000) -> str:
+    """按检索返回的 law_id 阅读法规全文并提取目标内容。"""
+    if not 1 <= max_length <= 100000:
+        return json.dumps({"error": "max_length 必须在 1 到 100000 之间"}, ensure_ascii=False)
+    return _call_ifind("law", "law_content_visit", {
+        "law_id": law_id, "goal": goal, "max_length": max_length,
+    })
+
+
+@server.tool()
+def ifind_webpage_search(query: str, size: int = 10) -> str:
+    """搜索官方网页，补充最新监管政策和现实背景。"""
+    return _call_ifind("law", "webpage_search", {"query": query, "size": size})
+
+
+@server.tool()
+def ifind_webpage_visit(url: str, goal: str) -> str:
+    """阅读指定 HTTPS 网页并按目标提取内容。"""
+    if not url.startswith("https://"):
+        return json.dumps({"error": "url 必须使用 HTTPS"}, ensure_ascii=False)
+    return _call_ifind("law", "webpage_visit", {"url": url, "goal": goal})
 
 
 # ---------------------------------------------------------------------------
