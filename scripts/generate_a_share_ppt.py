@@ -9,7 +9,8 @@ Usage:
     python3 generate_a_share_ppt.py --company "宁德时代" --ticker "300750" --industry "电池"
     python3 generate_a_share_ppt.py --company "贵州茅台" --ticker "600519" --industry "白酒"
 """
-import os, sys, json, argparse, re, io
+import os, sys, json, argparse, re, io, tempfile
+from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -20,23 +21,7 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 import pandas as pd
-
-# ─── Proxy bypass: set before any network imports ───
-os.environ['NO_PROXY'] = '*'
-os.environ['no_proxy'] = '*'
-for _k in ('https_proxy', 'http_proxy', 'all_proxy',
-           'HTTPS_PROXY', 'HTTP_PROXY', 'ALL_PROXY'):
-    os.environ.pop(_k, None)
-
 import requests as _req_lib
-
-# Patch Session so every new session has trust_env=False
-_SESSION_CLASS = _req_lib.Session
-_orig_session_init = _SESSION_CLASS.__init__
-def _patched_session_init(self, *a, **kw):
-    _orig_session_init(self, *a, **kw)
-    self.trust_env = False
-_SESSION_CLASS.__init__ = _patched_session_init
 
 # ─── Color palette ───
 C_BG     = RGBColor(0xFF, 0xFF, 0xFF)
@@ -49,8 +34,33 @@ C_WHITE  = RGBColor(0xFF, 0xFF, 0xFF)
 C_GRAY   = RGBColor(0x66, 0x66, 0x66)
 C_DIM    = RGBColor(0x99, 0x99, 0x99)
 
-CHART_DIR = "/tmp"
-SESSION = _SESSION_CLASS()
+CHART_DIR = ""
+SESSION = _req_lib.Session()
+SESSION.trust_env = False
+
+
+def normalize_ticker(raw: str) -> str:
+    """Normalize A-share ticker (accepts 600519 or 600519.SH) and enforce 6 digits."""
+    cleaned = str(raw).strip().upper()
+    for suffix in (".SH", ".SZ", ".BJ"):
+        if cleaned.endswith(suffix):
+            cleaned = cleaned[:-3]
+    for prefix in ("SH", "SZ", "BJ"):
+        if cleaned.startswith(prefix) and len(cleaned) == 8:
+            cleaned = cleaned[2:]
+    if not re.fullmatch(r"[0-9]{6}", cleaned):
+        raise ValueError(f"无效的 A 股代码（需为 6 位数字，如 600519 或 600519.SH）: {raw!r}")
+    return cleaned
+
+
+def validate_output_path(raw_output: str) -> Path:
+    """Validate output file path against null bytes and parent directory traversal."""
+    if "\x00" in raw_output:
+        raise ValueError("输出路径包含非法空字符")
+    out_path = Path(raw_output)
+    if ".." in out_path.parts:
+        raise ValueError(f"输出路径不允许包含目录穿越片段 '..': {raw_output!r}")
+    return out_path
 
 # ═══════════════════════════════════════════════════════════
 #  DATA LAYER  — 全部从公开API实时获取
@@ -78,7 +88,7 @@ def fetch_quote(ticker):
     # Fields vary by market; safely extract
     def _f(idx):
         return parts[idx] if idx < len(parts) and parts[idx] else None
-    result = {'name': _f(1).replace(' ', ''), 'code': _f(2),
+    result = {'name': (_f(1) or '').replace(' ', ''), 'code': _f(2),
               'price': _f(3), 'prev_close': _f(4), 'open': _f(5),
               'high': _f(33), 'low': _f(34),
               'volume': _f(36), 'amount': _f(37), 'turnover': _f(38),
@@ -140,10 +150,6 @@ def fetch_kline(ticker, start="20240101", end="20250608"):
         df[col] = pd.to_numeric(df[col], errors='coerce')
     df['日期'] = pd.to_datetime(df['日期'])
     return df
-    for col in cols[1:]:
-        df[col] = pd.to_numeric(df[col], errors='coerce')
-    df['日期'] = pd.to_datetime(df['日期'])
-    return df
 
 # ── 4. 同行可比公司 (Tencent 批量) ──
 def fetch_peers(tickers):
@@ -172,7 +178,7 @@ def fetch_peers(tickers):
         pb = float(pb_str) if pb_str and float(pb_str) > 0 else None
         mcap = float(mcap_str) / 10000 if mcap_str else None
         results.append({
-            'name': _f(1).replace(' ', ''),
+            'name': (_f(1) or '').replace(' ', ''),
             'code': _f(2),
             'price': float(_f(3)) if _f(3) else None,
             'pe': pe, 'pb': pb, 'mcap_yi': mcap,
@@ -206,7 +212,7 @@ def _f(val):
     except:
         return None
 
-def make_charts(fin, hist, peers, company, ticker, chart_dir):
+def make_charts(fin, hist, peers, company, ticker, chart_dir, quote=None):
     paths = {}
     years = fin['报告期'].astype(str).tolist() if not fin.empty and '报告期' in fin.columns else []
     rev = _to_float(fin['营业总收入']).tolist() if not fin.empty and '营业总收入' in fin.columns else []
@@ -576,7 +582,7 @@ def build_deck(args, quote, fin, hist, peers, charts):
     box = s.shapes.add_shape(1, Inches(2), Inches(1.3), Inches(9.3), Inches(1.8))
     box.fill.solid(); box.fill.fore_color.rgb = C_PRI; box.line.color.rgb = C_ACCENT
     tf = box.text_frame; tf.word_wrap = True
-    p = tf.paragraphs[0]; p.text = f"  评级：增持（Overweight）"; p.font.size = Pt(36); p.font.bold = True; p.font.color.rgb = C_WHITE
+    p = tf.paragraphs[0]; p.text = f"  评级：{args.rating}"; p.font.size = Pt(36); p.font.bold = True; p.font.color.rgb = C_WHITE
     p2 = tf.add_paragraph()
     if quote:
         p2.text = f"  当前价：¥{quote['price']}  |  PE(TTM): {quote.get('pe','N/A')}x  |  PB: {quote.get('pb','N/A')}x"
@@ -627,18 +633,26 @@ def main():
     parser.add_argument("--output", default="", help="输出路径")
     parser.add_argument("--type", default="pitch", help="deck类型")
     parser.add_argument("--title", default="", help="报告标题")
+    parser.add_argument("--rating", default="待研究评估", help="投资评级（默认：待研究评估）")
     parser.add_argument("--start", default="20240101", help="K线起始日期")
     parser.add_argument("--end", default="20250608", help="K线结束日期")
     args = parser.parse_args()
 
+    try:
+        args.ticker = normalize_ticker(args.ticker)
+    except ValueError as exc:
+        parser.error(str(exc))
+
     if not args.output:
-        safe = "".join(c if c.isalnum() else "_" for c in args.company)
+        safe = "".join(c if c.isalnum() else "_" for c in args.company) or "report"
         args.output = f"{safe}_{args.ticker}_路演PPT.pptx"
+    try:
+        validate_output_path(args.output)
+    except ValueError as exc:
+        parser.error(str(exc))
 
-    CHART_DIR = f"/tmp/{args.ticker}_charts"
-    os.makedirs(CHART_DIR, exist_ok=True)
-
-    global quote
+    _tmp_chart_dir = tempfile.TemporaryDirectory(prefix=f"ashare_{args.ticker}_")
+    CHART_DIR = _tmp_chart_dir.name
     quote = None
 
     print("=" * 60)
@@ -699,17 +713,20 @@ def main():
 
     # 5. Charts
     print(f"\n[5/5] 生成图表...")
-    charts = make_charts(fin, hist, peers, args.company, args.ticker, CHART_DIR)
-    print(f"  ✓ {len(charts)} 张: {CHART_DIR}/")
+    try:
+        charts = make_charts(fin, hist, peers, args.company, args.ticker, CHART_DIR, quote=quote)
+        print(f"  ✓ {len(charts)} 张")
 
-    # 6. PPT
-    print(f"\n{'='*60}")
-    print("  生成 PowerPoint...")
-    prs = build_deck(args, quote, fin, hist, peers, charts)
-    prs.save(args.output)
-    print(f"\n  ✅ 完成: {args.output}")
-    print(f"  共 {len(prs.slides)} 页  |  图表: {CHART_DIR}/")
-    print(f"{'='*60}")
+        # 6. PPT
+        print(f"\n{'='*60}")
+        print("  生成 PowerPoint...")
+        prs = build_deck(args, quote, fin, hist, peers, charts)
+        prs.save(args.output)
+        print(f"\n  ✅ 完成: {args.output}")
+        print(f"  共 {len(prs.slides)} 页")
+        print(f"{'='*60}")
+    finally:
+        _tmp_chart_dir.cleanup()
 
 
 if __name__ == "__main__":
