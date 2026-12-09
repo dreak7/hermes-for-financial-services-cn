@@ -31,18 +31,18 @@
 
 ### 1. Hermes Skills 与 Claude Skills 的关系
 
-`hermes/skills/` 最初由 `scripts/export-hermes-skills.py` 从 `vertical-plugins/` 导出生成；经过面向 **Hermes Desktop** 的专项迭代后，目前已**移除 `.hermes-skills-generated` 标记并与导出脚本解耦**，转为独立维护的 **68 个 Hermes Skills**：
+`hermes/skills/` 最初由 `scripts/export-hermes-skills.py` 从 `vertical-plugins/` 导出生成；现已**移除 `.hermes-skills-generated` 标记并与导出脚本解耦**，作为面向 **Hermes Desktop / Hermes Agent** 独立维护的 **68 个 Hermes Skills** 目录：
 
-- **完整中文触发描述**：将全部 Skills 的 `description` 重写为面向 Hermes Desktop 的中文详细描述（前 60 字突出定位与核心触发词，总长 ≤ 1024 字符），并补全 `platforms`、`## When to Use` 与 MCPHub Lite 工具路由指引。
-- **重名消歧（全局名称唯一）**：将 `fund-admin/` 下与 `china-finance/` 同名的 5 个技能统一更名为 `china-fund-*`，确保全部业务线技能放入同一 profile 时不会覆盖冲突。
-- **新增端到端编排工作流（`research/`）**：将 4 个 Claude Agent 插件适配为 `hermes/skills/research/` 下的编排型 Workflow Skills，并新增基金核算归因工作流 `china-fund-reviewer`，通过 `skill_view` 与 `delegate_task` 串联底层技能并保留人工复核卡点。
-- **独立导出保护**：原 Claude 源 Skills（`vertical-plugins/`）保持不变；`scripts/export-hermes-skills.py` 仍可用于向自定义 `--output` 目录导出，但默认会拒绝覆盖未标记的 `hermes/skills/`。
+- **完整中文触发描述**：全部 Skills 的 `description` 均采用面向 Hermes Desktop 的中文详细描述（前 60 字突出定位与核心触发词，总长 ≤ 1024 字符），并补全 `platforms`、`## When to Use` 与 MCPHub Lite 工具路由指引。
+- **重名消歧（全局名称唯一）**：`fund-admin/` 下与 `china-finance/` 同名的 5 个技能统一命名为 `china-fund-*`，确保全部业务线技能放入同一 profile 时不会发生命名冲突。
+- **端到端编排工作流（`research/`）**：4 个 Claude Agent 插件已适配为 `hermes/skills/research/` 下的编排型 Workflow Skills，并配有基金核算归因工作流 `china-fund-reviewer`，通过 `skill_view` 与 `delegate_task` 串联底层技能并保留人工复核卡点。
+- **独立导出保护**：原 Claude 源 Skills（`vertical-plugins/`）保持不变；`scripts/export-hermes-skills.py` 可通过 `--output` 向自定义目录导出，默认会拒绝覆盖未标记的 `hermes/skills/`。
 
 ### 2. 安装 Hermes Skills
 
-仓库 `hermes/skills/` 已按**方案 B** 直接组织好目录：全部 66 个投研分析与编排技能均位于 `hermes/skills/research/` 下（含 5 个端到端 Workflow 与 5 大分析业务线子目录），2 个 KYC/AML 技能位于 `hermes/skills/operations/`。
+`hermes/skills/` 已按用途分组组织：全部 66 个投研分析与编排技能均位于 `hermes/skills/research/` 下（含 5 个端到端 Workflow 与 5 大分析业务线子目录），2 个 KYC/AML 技能位于 `hermes/skills/operations/`。
 
-对于投研专属 profile（如 `mango`），只需将 `hermes/skills/research/` **整目录直接复制**到 `$HERMES_HOME/skills/research/` 即可（如无需财富管理，复制后移除 `research/wealth-management/`）：
+面向投研与金融分析的 Hermes profile 安装时，只需将 `hermes/skills/research/` **整目录复制**到 `$HERMES_HOME/skills/research/`（如无需财富管理，复制后可按需移除 `research/wealth-management/`）：
 
 ```text
 $HERMES_HOME/skills/

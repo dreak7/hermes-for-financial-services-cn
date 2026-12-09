@@ -1,16 +1,16 @@
 # Hermes Agent 兼容层
 
-本目录包含面向 **Hermes Desktop / Hermes Agent** 独立维护的 **68 个 Hermes Skills**，已按**方案 B**完成物理目录结构重排：`hermes/skills/research/` 统一收口全部 66 个研究分析与编排技能（5 个端到端 Workflow Skills + 5 大分析业务线子目录），`hermes/skills/operations/` 保留 2 个 KYC/AML 技能。原始 Claude 插件、四个 MCP 服务及默认数据接口均未修改。
+本目录包含面向 **Hermes Desktop / Hermes Agent** 独立维护的 **68 个 Hermes Skills**：`hermes/skills/research/` 下收口了全部 66 个研究分析与编排技能（5 个端到端 Workflow Skills 与 5 大分析业务线子目录），`hermes/skills/operations/` 包含 2 个 KYC/AML 技能。原始 Claude 插件、四个 MCP 服务及默认数据接口均未修改。
 
 ## 适配范围
 
-- **全面重写 `description`**：为全部 68 个 Skill 撰写适配 **Hermes Desktop** 的中文详细触发描述（前 60 字突出核心定位与高频触发词，总长控制在 1024 字符以内，涵盖触发场景、CAS/监管规则、数据源与核心交付物）。
-- **解耦与独立维护**：移除 `.hermes-skills-generated` 生成标记，与 `scripts/export-hermes-skills.py` 及旧的 60 字符硬限制解耦，防止后续导出误覆盖手工适配内容。
-- **重名消歧（全局名称唯一）**：将 `fund-admin/` 下与 `china-finance/` 同名的 5 个技能统一重命名为 `china-fund-accrual-schedule`、`china-fund-break-trace`、`china-fund-gl-recon`、`china-fund-roll-forward`、`china-fund-variance-commentary`。
-- **端到端工作流编排（`research/`）**：将原 4 个 Claude Agent 插件适配为编排型 Workflow Skills（`china-earnings-reviewer`、`china-market-researcher`、`china-model-builder`、`china-pitch-agent`），并新增基金全流程 `china-fund-reviewer`，支持按需 `skill_view` 与 `delegate_task` 串联底层技能及人工复核卡点。
+- **详细中文 `description`**：全部 68 个 Skill 均配备面向 **Hermes Desktop** 的中文触发描述（前 60 字突出定位与高频触发词，总长 ≤ 1024 字符，覆盖触发场景、CAS/监管规则、数据源与核心交付物）。
+- **独立维护与防覆盖保护**：已移除 `.hermes-skills-generated` 标记并与 `scripts/export-hermes-skills.py` 解耦，避免后续导出误覆盖手工适配内容。
+- **全局命名唯一**：`fund-admin/` 下原有的 5 个重名技能已统一命名为 `china-fund-accrual-schedule`、`china-fund-break-trace`、`china-fund-gl-recon`、`china-fund-roll-forward`、`china-fund-variance-commentary`，全部技能放入同一 profile 时不会发生命名冲突。
+- **端到端工作流编排（`research/`）**：包含由 4 个 Claude Agent 插件适配而来的编排型 Workflow Skills（`china-earnings-reviewer`、`china-market-researcher`、`china-model-builder`、`china-pitch-agent`）以及基金全流程工作流 `china-fund-reviewer`，支持按需通过 `skill_view` 与 `delegate_task` 串联底层技能并保留人工复核卡点。
 - **保留原有数据与路由体系**：保留 Wind、iFind、AkShare、China News 的工具说明、数据源优先级与 **MCPHub Lite** 工具路由块，不自动注册 MCP，不修改 MCPHub，不自动安装到任何 Hermes profile。
 
-## 目录结构（68 个 Skills，方案 B）
+## 目录结构（68 个 Skills）
 
 ```text
 hermes/skills/
@@ -30,7 +30,7 @@ hermes/skills/
 
 ## 安装 Skills
 
-由于仓库 `hermes/skills/` 本身已按**方案 B** 整理完毕，面向投研专属 profile（例如 `mango`）安装时，只需**直接复制整个 `hermes/skills/research/` 目录**到 `$HERMES_HOME/skills/research/` 即可（如不需要财富管理，可在复制后删去 `research/wealth-management/`；如需 KYC/AML 能力，再额外复制 `operations/`）：
+面向投研与金融分析的 Hermes profile 安装时，只需将 `hermes/skills/research/` **整目录复制**到目标 profile 的 `$HERMES_HOME/skills/research/`（如不需要财富管理模块，复制后可按需移除 `research/wealth-management/`；如需 KYC/AML 能力，可额外复制 `operations/`）：
 
 ```text
 $HERMES_HOME/skills/
@@ -44,19 +44,19 @@ $HERMES_HOME/skills/
     └── wealth-management/...
 ```
 
-> 请使用实体文件夹复制（勿在 `skills/research/` 中使用软链接/symlink，以免 Windows/Python 环境下被递归扫描跳过）。若之前曾安装过旧版平行目录，请先清理目标 profile `skills/` 下的旧目录再复制。
+> 请使用实体文件夹复制（不要使用软链接/symlink，以免递归扫描时被跳过）。若目标 profile 中此前安装过旧版平行目录，请先清理旧目录再复制新目录，避免残留重名文件夹。
 
 请在新会话中确认 Skills 已被发现。只有安装 Skills 不会让数据工具自动可用；需要实际取数时，仍须按照主 [README.md](../README.md) 配置对应 MCP 服务。本兼容层当前不执行该注册步骤。
 
 ## 重新导出与独立维护
 
-`hermes/skills/` 已移除 `.hermes-skills-generated` 标记并转为独立维护，不再受 `scripts/export-hermes-skills.py` 覆盖。如需从 `vertical-plugins/` 另行导出副本到其他自定义目录，请在仓库根目录执行并显式指定 `--output`：
+`hermes/skills/` 已移除 `.hermes-skills-generated` 标记并独立维护，不再受 `scripts/export-hermes-skills.py` 覆盖。如需从 `vertical-plugins/` 另行导出副本到其他自定义目录，请在仓库根目录执行并显式指定 `--output`：
 
 ```bash
 python -B scripts/export-hermes-skills.py --output /path/to/export-dir
 ```
 
-由于 `hermes/skills/` 无生成标记，直接运行默认输出命令会触发安全保护并拒绝覆盖，避免手工适配内容被误删。
+由于 `hermes/skills/` 无生成标记，直接运行默认输出命令会触发安全保护并拒绝覆盖。
 
 ## 验证
 
