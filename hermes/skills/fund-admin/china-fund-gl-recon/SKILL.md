@@ -1,10 +1,10 @@
 ---
-name: china-gl-recon
-description: A-share workflow: china-gl-recon.
+name: china-fund-gl-recon
+description: "中国基金会计总账（GL）与托管行全口径对账工具。当用户要求“做基金总账核对”“核对基金账簿与托管行估值表”“排查在途交易/备付金/NAV对账差异”或“GL reconciliation fund”时使用。覆盖证券持仓、清算/结算备付金与银行存款、股息/债券/回购收入、管理/托管/佣金费用、应收应付计提、已实现/未实现损益及单位净值（NAV）逐项核对，生成异常差异日志与调账追踪报告。"
 platforms: [linux, macos, windows]
 ---
 
-# china-gl-recon
+# china-fund-gl-recon
 
 ## When to Use
 

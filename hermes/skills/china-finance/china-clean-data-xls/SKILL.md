@@ -1,6 +1,6 @@
 ---
 name: china-clean-data-xls
-description: A-share workflow: china-clean-data-xls.
+description: "A股原始财务数据清洗、标准化与科目映射工具。当用户要求“清洗A股财报数据”“统一千元/万元单位”“映射CAS会计科目”“剥离非经常性损益”或“clean financial data”时使用。从Wind/iFinD/AkShare或巨潮年报提取利润表、资产负债表、现金流量表与附注，统一人民币千元/万元/亿元单位，处理会计政策变更与追溯重述，剥离一次性损益及关联交易噪声，输出可直接接入建模的标准化干净底表。"
 platforms: [linux, macos, windows]
 ---
 

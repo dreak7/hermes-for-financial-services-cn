@@ -1,6 +1,6 @@
 ---
 name: china-dd-checklist
-description: A-share workflow: china-dd-checklist.
+description: "中国市场股权投资与并购全维度尽职调查清单（DD Checklist）生成工具。当用户要求“生成A股或中国公司尽调清单”“梳理商业/财务/法律/税务/HR/环保/IT网络安全尽调要点”时使用。涵盖8大尽调模块（含医药GMP/金融牌照/互联网ICP等行业专章），重点植入中国本土排雷项（实控人穿透、关联交易、大股东质押、高新税收优惠、社保补缴、PIPL等保合规及商誉减值），输出结构化尽调核查清单。"
 platforms: [linux, macos, windows]
 ---
 

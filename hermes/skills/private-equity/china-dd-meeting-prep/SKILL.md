@@ -1,6 +1,6 @@
 ---
 name: china-dd-meeting-prep
-description: A-share workflow: china-dd-meeting-prep.
+description: "中国PE/并购尽调管理层访谈（Management Meeting）准备与问题清单定制工具。当用户要求“准备管理层尽调访谈问题”“梳理公司会前背景调研与提问清单”“写管理层会议纪要模板”时使用。会前基于巨潮年报、企查查与Wind/iFinD/AkShare完成股权/历史/财务底稿摸底，按战略、财务、运营、组织激励、竞争壁垒、增长与风险7大模块定制中文深度提问清单，规划2.5小时会议议程与会后纪要模板。"
 platforms: [linux, macos, windows]
 ---
 

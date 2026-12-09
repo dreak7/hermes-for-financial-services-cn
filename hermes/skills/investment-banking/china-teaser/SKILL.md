@@ -1,6 +1,6 @@
 ---
 name: china-teaser
-description: A-share workflow: china-teaser.
+description: "中国A股卖方并购匿名盲审一页纸材料（Blind Teaser）撰写工具。当用户要求“起草A股并购盲审Teaser”“做匿名项目推介书”“在签署NDA前脱敏介绍标的公司”时使用。严格剥离公司名、股票代码、具体城市、客户及管理层姓名，将营收规模与估值倍数模糊化为区间表述（如~15亿、~12-13x），保留行业赛道、财务趋势、市场排名与交易逻辑，规范保密水印与NDA分发管控输出单页盲审Teaser。"
 platforms: [linux, macos, windows]
 ---
 

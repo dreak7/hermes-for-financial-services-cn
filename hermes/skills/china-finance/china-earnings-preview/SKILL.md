@@ -1,6 +1,6 @@
 ---
 name: china-earnings-preview
-description: A-share workflow: china-earnings-preview.
+description: "A股上市公司财报发布前的业绩前瞻与情景推演工具。当用户要求“写A股财报前瞻”“做季报/年报业绩预测”“分析财报重点关注指标”或“earnings preview”时使用。结合历史4-8季趋势、一致预期与业绩预告规则（变动>50%强制披露），提炼分行业核心KPI（如白酒批价、动力电池装机、银行NIM、集采影响），构建Bear/Base/Bull三情景框架与北向资金/市场预期定位分析，输出结构化前瞻报告。"
 platforms: [linux, macos, windows]
 ---
 

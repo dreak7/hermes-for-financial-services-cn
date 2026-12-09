@@ -1,6 +1,6 @@
 ---
 name: china-market-data
-description: A-share workflow: china-market-data.
+description: "中国全市场金融数据统一查询与多源路由工具（覆盖沪深A股、科创板、创业板、北交所及港股通）。当任何任务需要查询实时行情、K线、财务报表、股东股本、一致预期、ESG、公募基金、债券、宏观EDB、期货期权、工商企业快查、司法案例或新闻公告时使用。按Wind(Tier-0)→iFinD(Tier-1,46工具10域)→AkShare(Tier-2免费)→China News优先级取数，规范高频行情与企业discover/call参数调用。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-dcf
-description: A-share workflow: china-dcf.
+description: "A股上市公司现金流折现（DCF）绝对估值建模工具。当用户要求“搭建A股DCF模型”“计算中国公司WACC和内含价值”“做现金流折现估值”时使用。使用中国10年期国债收益率（Rf）、6%-8%中国ERP、基于上证指数回归的Beta、25%/15%企业所得税率及3%-4%永续增长率计算WACC与终值；结合Wind/iFinD/AkShare拉取5年历史三表与行情数据，提示商誉占比与千元/元单位校验，输出企业价值与每股内含价值。"
 platforms: [linux, macos, windows]
 ---
 

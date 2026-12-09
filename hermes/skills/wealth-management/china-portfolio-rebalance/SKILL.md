@@ -1,6 +1,6 @@
 ---
 name: china-portfolio-rebalance
-description: A-share workflow: china-portfolio-rebalance.
+description: "中国A股及多资产财富管理组合再平衡（Portfolio Rebalancing）与税务优化调仓工具。当用户要求“做投资组合再平衡”“检查股债或行业配置偏离度并生成买卖清单”“测算调仓印花税与股息红利税影响”时使用。对照目标权重与±2%/±5%偏离阈值识别超配低配，生成买入/卖出/持有执行清单，结合A股涨跌停限制、T+1交割、卖方0.05%印花税及持股>1年股息税收规则优化交易排序，输出再平衡报告。"
 platforms: [linux, macos, windows]
 ---
 

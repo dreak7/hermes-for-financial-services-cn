@@ -1,6 +1,6 @@
 ---
 name: china-pitch-deck
-description: A-share workflow: china-pitch-deck.
+description: "中国A股投行12页标准路演与并购提案PPT（Pitch Deck）内容填充工具。当用户要求“填充A股投行Pitch Deck”“制作并购或融资路演PPT”“把财务、同业、DCF和交易方案填入投行PPT模板”时使用。基于Wind/iFinD/AkShare/巨潮实时数据，逐页完成封面、投资摘要、公司与行业、竞争格局、财务摘要、可比与先例交易、DCF/Football Field估值、借壳/吸并/重大资产重组方案与风险对策，严格标注来源与保密声明。"
 platforms: [linux, macos, windows]
 ---
 

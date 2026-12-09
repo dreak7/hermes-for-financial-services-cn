@@ -1,6 +1,6 @@
 ---
 name: china-deal-screening
-description: A-share workflow: china-deal-screening.
+description: "A股投资标的定量与质量多维筛选工具。当用户要求“筛选A股投资标的”“按财务/估值条件选股”“生成待尽调标的池”或“deal screening China”时使用。覆盖沪深主板/创业板/科创板/北交所代码体系（自动剔除ST/*ST与次新股），内置GARP、深度价值、优质复利、困境反转4套模板，从市值、PE/PB/PEG、ROE、毛利率、现金流及审计意见/股权质押/扣非盈利等维度加权打分排名，输出尽调候选清单。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-competitive-analysis
-description: A-share workflow: china-competitive-analysis.
+description: "中国A股及细分行业竞争格局深度拆解与市场定位分析工具。当用户要求“分析A股行业竞争格局”“画竞争定位矩阵与份额演变”“评估行业壁垒与五力威胁”或“competitive landscape China”时使用。通过Wind/iFinD/AkShare拉取行业成分股，按龙头/挑战者/跟随者分层对比营收、毛利、ROE与估值，测算CR3/CR5/CR10与HHI集中度，分析价格战/渠道/产能扩张及国企民企博弈动态，输出7章竞争格局分析报告。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-returns-analysis
-description: A-share workflow: china-returns-analysis.
+description: "中国私募股权（PE/VC）基金与项目级投资回报（IRR/MOIC/TVPI/DPI）分析工具。当用户要求“分析私募基金IRR和MOIC”“对比人民币/美元基金Vintage与行业回报”“评估J曲线位置与退出情景敏感性”时使用。测算基金层与项目层DPI/RVPI/TVPI及双币种IRR，对标沪深300及清科/投中PE/VC指数，分析J曲线阶段及A股IPO/并购/老股转让/S基金退出路径，输出多维回报拆解与敏感性矩阵。"
 platforms: [linux, macos, windows]
 ---
 

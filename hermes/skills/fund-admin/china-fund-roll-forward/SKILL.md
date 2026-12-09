@@ -1,10 +1,10 @@
 ---
-name: china-roll-forward
-description: A-share workflow: china-roll-forward.
+name: china-fund-roll-forward
+description: "中国基金会计账务跨期结转与新报告期（日/周/月/季/年）滚动更新工具。当用户要求“做基金账务跨期滚动”“完成上期结账并结转新期初余额”“更新新期间基金净值表与持仓”时使用。按交易日确认、除息日计收入与权责发生制计提规范，完成上期损益结转与期末余额结转（银行存款/证券投资/应收应付/实收基金/未分配利润），更新持仓、应计、新NAV、三张基金报表及MTD/QTD/YTD业绩并与托管行核对。"
 platforms: [linux, macos, windows]
 ---
 
-# china-roll-forward
+# china-fund-roll-forward
 
 ## When to Use
 

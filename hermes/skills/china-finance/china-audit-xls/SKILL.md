@@ -1,6 +1,6 @@
 ---
 name: china-audit-xls
-description: A-share workflow: china-audit-xls.
+description: "A股财务模型与Excel工作簿全维度审计QC工具。当用户要求“审计财务模型”“核查Excel模型公式”“检查模型硬编码/勾稽错误”“模型QC”或“audit xlsx”时使用。执行10步审计流程：结构完整性、公式零硬编码与循环引用、对比Wind/iFinD/AkShare/巨潮历史财报交叉核验、CAS含税/研发/减值合规、三表平衡、预测逻辑合理性及中国WACC/DCF估值检查，最终输出分级问题清单与修复建议审计报告。"
 platforms: [linux, macos, windows]
 ---
 

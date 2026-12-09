@@ -1,6 +1,6 @@
 ---
 name: china-process-letter
-description: A-share workflow: china-process-letter.
+description: "中国A股卖方竞标并购流程函（Process Letter）与各轮投标指引撰写工具。当用户要求“起草并购流程函”“写第一轮意向函IOI指引/第二轮报价函FBO指引”“发送管理层会议或数据室邀请函”时使用。适配中国协议转让、要约收购、竞标及重大资产重组流程，规范非约束性IOI、绑定性FBO（含对价支付/资金来源/业绩承诺/先决条件）、中国法与CIETAC仲裁保密要求及SAMR/国资委审批时间表，输出正式投行函件。"
 platforms: [linux, macos, windows]
 ---
 

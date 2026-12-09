@@ -1,6 +1,6 @@
 ---
 name: china-earnings-analysis
-description: A-share workflow: china-earnings-analysis.
+description: "A股上市公司季报/中报/年报与业绩快报发布后的深度业绩点评工具。当用户要求“写A股业绩点评”“分析公司财报超预期还是低于预期”“更新盈利预测与目标价”或“earnings review”时使用。对照Wind/iFinD/慧博一致预期生成实际vs预期差异表并判定Surprise幅度，拆解量价、毛利率、费用率、扣非净利润、现金流及商誉/应收账款变化，按中金/中信/华泰卖方研报规范输出完整中文业绩点评报告。"
 platforms: [linux, macos, windows]
 ---
 

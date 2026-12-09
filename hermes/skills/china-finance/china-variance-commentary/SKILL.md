@@ -1,6 +1,6 @@
 ---
 name: china-variance-commentary
-description: A-share workflow: china-variance-commentary.
+description: "A股上市公司财报业绩差异分析（Variance Commentary）与结构化点评撰写工具。当用户要求“写A股财报差异分析”“拆解营收量价与净利润桥”“对比实际业绩与一致预期”时使用。针对营收、毛利率、归母/扣非净利润及经营现金流计算vs一致预期与同比/环比差异，拆解销量/价格/结构、原材料成本与期间费用影响并绘制归母净利润变动桥（Bridge），结合分部、资产负债与现金流输出标准中文业绩点评。"
 platforms: [linux, macos, windows]
 ---
 

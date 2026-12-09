@@ -1,6 +1,6 @@
 ---
 name: china-3-statement-model
-description: A-share workflow: china-3-statement-model.
+description: "A股上市公司三表联动财务建模（利润表、资产负债表、现金流量表）。当用户要求“搭建三表模型”“做A股财务模型”“构建IS/BS/CF联动模型”“预测三年/五年财报”时使用。严格适配中国企业会计准则（CAS）、25%/15%高新技术企业税率、不含增值税收入口径、研发费用化与商誉减值提示及万元/千元单位统一；支持Wind/iFinD/AkShare/巨潮取数，完成7项中式勾稽校验、Bear/Base/Bull情景敏感性分析及OpenPyXL规范化Excel建模输出。"
 platforms: [linux, macos, windows]
 ---
 

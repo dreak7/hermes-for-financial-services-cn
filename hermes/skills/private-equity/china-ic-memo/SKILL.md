@@ -1,6 +1,6 @@
 ---
 name: china-ic-memo
-description: A-share workflow: china-ic-memo.
+description: "中国PE/投行投资委员会决策备忘录（IC Memo）撰写工具。当用户要求“起草投委会IC Memo”“撰写投资决策建议书”“评估项目退出路径与有条件批准条款”时使用。按国内机构10章体例（投资建议、交易概述、投资逻辑、市场行业、目标公司、估值、风险、交易结构/对赌/反稀释、A股IPO/并购/S基金退出路径、待决策事项），嵌入7维加权决策矩阵与实控人/关联交易/质押红旗审查，输出完整IC Memo。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-strip-profile
-description: A-share workflow: china-strip-profile.
+description: "中国A股目标公司单页概览幻灯片（Strip Profile / One-Pager）制作工具。当用户要求“做A股公司一页纸简介”“制作投行Pitch Book里的目标公司Strip Profile”“浓缩财务快照与投资亮点”时使用。实时拉取公司主板/创业板/科创板/北交所属性、主营业务、最新财年营收/利润/ROE/有息负债与PE/PB快照、行业特色KPI及质押/限售比例警示，按左右双栏+底部趋势图标准版式输出单页专业目标公司档案。"
 platforms: [linux, macos, windows]
 ---
 

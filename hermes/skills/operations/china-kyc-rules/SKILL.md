@@ -1,6 +1,6 @@
 ---
 name: china-kyc-rules
-description: A-share workflow: china-kyc-rules.
+description: "中国金融行业KYC（客户尽职调查）与反洗钱（AML）监管合规规则引擎。当用户要求“查询中国反洗钱与KYC规定”“做客户风险等级分类与UBO穿透”“核查大额/可疑交易报告阈值与账户开立流程”时使用。依据《反洗钱法》及央行/证监会规定，明确自然人/法人证件要求、≥25%受益所有人穿透与实际控制人识别、低/中/高风险三档CDD流程、5万现金/20万个人/50万对公/2万跨境报告阈值及失信/制裁名单筛查。"
 platforms: [linux, macos, windows]
 ---
 

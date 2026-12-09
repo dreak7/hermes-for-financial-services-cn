@@ -1,6 +1,6 @@
 ---
 name: china-skill-creator
-description: A-share workflow: china-skill-creator.
+description: "中国金融服务领域新Skill（china-*）的脚手架构建与标准化元技能。当用户要求“新建A股或中国金融Skill”“把英文金融Skill适配为中国市场版本”“规范SKILL.md结构与数据源”时使用。指导垂直业务线映射、china-命名规范、中英文触发词Frontmatter编写、Wind/iFinD/AkShare多级路由模板、CAS会计/税率/单位（万元/亿元）本土化改造，以及规避西方数据源禁用词并运行check-china.py校验。"
 platforms: [linux, macos, windows]
 ---
 

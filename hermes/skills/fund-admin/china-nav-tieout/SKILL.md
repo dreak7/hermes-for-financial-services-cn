@@ -1,6 +1,6 @@
 ---
 name: china-nav-tieout
-description: A-share workflow: china-nav-tieout.
+description: "中国证券投资基金及投资组合净值（NAV）核算与托管行Tie-Out工具。当用户要求“核对基金净值”“计算组合单位净值与累计净值”“处理停牌股/债券中债估值与T+1在途差异”或“NAV tie-out”时使用。依据财政部/证监会基金会计核算与中基协AMAC估值指引，对A股收盘价、停牌股、ETF/LOF、中债债券估值、逆回购及费用计提逐项估值核对，计算组合收益、夏普/回撤与合规比例，输出标准净值报告。"
 platforms: [linux, macos, windows]
 ---
 

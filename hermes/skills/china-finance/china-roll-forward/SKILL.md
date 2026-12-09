@@ -1,6 +1,6 @@
 ---
 name: china-roll-forward
-description: A-share workflow: china-roll-forward.
+description: "A股上市公司财务模型跨报告期滚动（Roll-Forward）更新工具。当用户要求“把财务模型滚动到下一报告期”“补录一季报/中报/三季报/年报实际数”“重算LTM与预测期”时使用。依据A股法定披露日历（4月30日/8月31日/10月31日），用最新实际数替换历史列、校验Q1-Q4加总与CAS增值税/研发/信用减值调整，前滚盈利预测、估值倍数与目标价，更新投资逻辑并完成无硬编码QC。"
 platforms: [linux, macos, windows]
 ---
 

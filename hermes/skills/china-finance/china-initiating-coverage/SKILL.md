@@ -1,6 +1,6 @@
 ---
 name: china-initiating-coverage
-description: A-share workflow: china-initiating-coverage.
+description: "A股上市公司机构级首次覆盖（Initiating Coverage）深度研究报告全流程引擎。当用户要求“写A股首次覆盖报告”“做新股或覆盖标的深度研究”“输出买入/增持评级与目标价”时使用。串联公司基本面与护城河调研、联动三表建模（CAS准则）、DCF/Comps/SOTP多维估值汇总、PE/PB Band与股价历史图表生成，按国内卖方5档评级与15-30页标准研报体例输出完整首次覆盖报告。"
 platforms: [linux, macos, windows]
 ---
 

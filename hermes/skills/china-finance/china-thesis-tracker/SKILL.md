@@ -1,6 +1,6 @@
 ---
 name: china-thesis-tracker
-description: A-share workflow: china-thesis-tracker.
+description: "A股持仓与观察池投资逻辑（Investment Thesis）动态跟踪与复盘工具。当用户要求“跟踪A股持仓逻辑”“检查投资假设是否被证伪”“更新目标价与催化剂进展”或“thesis check”时使用。围绕核心逻辑、关键假设、高频KPI（如批价、动销、产能利用率）、催化剂日历及止损位，结合Wind/iFinD/AkShare与新闻公告评估逻辑状态（Intact/承压/Broken/演进中），排查商誉/质押/应收红旗并输出持仓复盘日志。"
 platforms: [linux, macos, windows]
 ---
 

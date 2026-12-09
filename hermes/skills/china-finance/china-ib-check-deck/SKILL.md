@@ -1,6 +1,6 @@
 ---
 name: china-ib-check-deck
-description: A-share workflow: china-ib-check-deck.
+description: "A股投行Pitch Deck与并购/融资交易材料专业质检（QC）工具。当用户要求“检查投行PPT质量”“审核A股路演/并购deck”“核对材料数据与合规披露”或“IB deck QC”时使用。执行10步全量审校：目录结构完整性、对照巨潮/Wind/iFinD交叉核验财务与市场数据误差容限、CAS合规（不含税收入/研发/信用减值）、DCF与Comps估值一致性、中文字体排版及风险提示/免责声明监管合规，输出分级QC报告。"
 platforms: [linux, macos, windows]
 ---
 

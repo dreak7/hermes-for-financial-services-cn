@@ -1,6 +1,6 @@
 ---
 name: china-portfolio-monitoring
-description: A-share workflow: china-portfolio-monitoring.
+description: "中国PE/基金已投项目（含A股标的）投后监控与月度/季度报告生成工具。当用户要求“做被投企业投后监控”“跟踪季度财务与运营KPI”“排查投后现金流/毛利/解禁/质押预警”时使用。对接Wind/iFinD/AkShare与巨潮公告，对照计划跟踪营收/毛利/FCF/净债务及分行业运营指标（如批价/良率/ARR），设置8项红旗预警阈值（如毛利降>500bps、质押>50%、3个月内解禁），输出投后季报与价值创造追踪。"
 platforms: [linux, macos, windows]
 ---
 

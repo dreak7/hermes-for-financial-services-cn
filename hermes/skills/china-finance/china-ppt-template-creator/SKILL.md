@@ -1,6 +1,6 @@
 ---
 name: china-ppt-template-creator
-description: A-share workflow: china-ppt-template-creator.
+description: "A股投研、路演与投委会（IC）标准化PowerPoint母版与模板设计工具。当用户要求“制作A股PPT母版”“设计投研/路演PPT模板与视觉规范”“统一幻灯片字体配色”时使用。规范16:9/4:3母版Logo/页眉页脚、思源黑体/微软雅黑中文字体、红涨绿跌与5档评级色标，预制投资摘要、CAS财务表、图表页、Football Field估值及风险提示等标准版式与资产清单，输出可复用PPTX模板及使用指南。"
 platforms: [linux, macos, windows]
 ---
 

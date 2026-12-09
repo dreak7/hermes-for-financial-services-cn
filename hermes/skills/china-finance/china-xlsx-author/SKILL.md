@@ -1,6 +1,6 @@
 ---
 name: china-xlsx-author
-description: A-share workflow: china-xlsx-author.
+description: "A股专业财务分析Excel工作簿规范化搭建工具（xlsx-author中国版）。当用户要求“制作规范的A股Excel财务模型”“设计CAS三表Sheet结构与颜色编码”“构建带Checks页的估值工作簿”时使用。规范9页标准架构（封面/假设/利润表/资产负债表/现金流量表/营运资本/估值/图表/检查），执行蓝输入/黑公式/绿链接/红警告配色、万元亿元单位、CAS完整科目表及平衡/现金/留存收益自动校验，生成可交付Excel模型。"
 platforms: [linux, macos, windows]
 ---
 

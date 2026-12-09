@@ -1,6 +1,6 @@
 ---
 name: china-accrual-schedule
-description: A-share workflow: china-accrual-schedule.
+description: "A股公司应计项目时间表与盈利质量核查工具。当用户要求“做应计项目表”“分析应收/预收/合同负债/应付计提”“核查应计质量”或“accrual schedule China”时使用。覆盖收入端（应收账款、应收票据、合同负债、发出商品）与费用端（应付职工薪酬、预计负债、递延收益、政府补助）月度/季度计提排期，遵循CAS 14/CAS 22减值与递延税处理，结合总应计率与OCF/净利润比识别提前确认收入或利润平滑异常。"
 platforms: [linux, macos, windows]
 ---
 

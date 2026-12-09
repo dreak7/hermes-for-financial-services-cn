@@ -1,6 +1,6 @@
 ---
 name: china-morning-note
-description: A-share workflow: china-morning-note.
+description: "A股盘前晨会纪要与每日投资策略（Morning Note）撰写工具。当用户要求“写今日A股早报”“生成晨会纪要”“梳理隔夜外盘与今日策略/催化剂”或“morning note”时使用。适配国内卖方早7点-8点半晨会节奏，汇总央行MLF/LPR及部委政策、隔夜美股/港股/大宗/汇率、上日沪深创指与北向资金复盘、业绩预告与公司要闻，提炼2-4条可交易策略与当日日历，输出300-600字精炼早报。"
 platforms: [linux, macos, windows]
 ---
 

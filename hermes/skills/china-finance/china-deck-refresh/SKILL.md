@@ -1,6 +1,6 @@
 ---
 name: china-deck-refresh
-description: A-share workflow: china-deck-refresh.
+description: "现有A股投资分析PPT演示文稿定期刷新与版本管理工具。当用户要求“更新A股PPT数据”“季报后刷新路演slides”“同步最新股价估值到PPT”或“refresh deck”时使用。逐页盘点封面、摘要、财务桥、同业对比与估值页，从Wind/iFinD/AkShare/巨潮拉取最新股价、LTM财报、一致预期与同行倍数，刷新Excel链接图表与文本日期/目标价/评级，执行跨页数据一致性核查并规范vX.X版本命名交付。"
 platforms: [linux, macos, windows]
 ---
 

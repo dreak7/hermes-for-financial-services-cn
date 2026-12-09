@@ -1,6 +1,6 @@
 ---
 name: china-idea-generation
-description: A-share workflow: china-idea-generation.
+description: "A股系统化选股与投研创意挖掘（Idea Generation）工具。当用户要求“挖掘A股投资机会”“按风格/主题选股”“找低估值/高股息/趋势/反转标的”或“A-share stock screen”时使用。融合6大定量筛选策略（深度价值、GARP、趋势动量、困境反转、高股息、解禁/并购事件驱动）、政策与产业主题映射、龙虎榜/北向资金/两融/技术形态及质押/商誉排雷清单，输出带置信度与催化剂的Long/Short创意池。"
 platforms: [linux, macos, windows]
 ---
 

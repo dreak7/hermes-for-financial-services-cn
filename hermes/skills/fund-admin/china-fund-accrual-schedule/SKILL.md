@@ -1,10 +1,10 @@
 ---
-name: china-accrual-schedule
-description: A-share workflow: china-accrual-schedule.
+name: china-fund-accrual-schedule
+description: "中国公募/私募基金会计应计项目时间表与NAV影响测算工具。当用户要求“编制基金应计项目表”“计算管理费/托管费/分红/债券利息日计提”“核对基金与托管行应计差异”或“NAV accruals”时使用。覆盖股息、债券/逆回购/存款利息、管理费与托管费（AUM×费率×天数/365）、T+1在途交易及股息/债息/增值税预提，依据《基金会计核算》量化对单位净值的影响并完成与托管行对账。"
 platforms: [linux, macos, windows]
 ---
 
-# china-accrual-schedule
+# china-fund-accrual-schedule
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 # hermes-for-financial-services-cn
 
-🇨🇳 **面向中国金融市场的 63 个专业技能，支持 Claude Code 与 Hermes Agent**
+🇨🇳 **面向中国金融市场的 63 个 Claude Skills 与 68 个独立适配的 Hermes Desktop Skills，支持 Claude Code 与 Hermes Agent / Desktop**
 
 本项目主要基于 [jwangkun/claude-for-financial-services-cn](https://github.com/jwangkun/claude-for-financial-services-cn) 修改，在其中国市场适配基础上增加 Hermes Agent 兼容层、完整 iFind v1.5.0 数据能力和安全加固。该项目上游为 Anthropic 官方 [claude-for-financial-services](https://github.com/anthropics/claude-for-financial-services)。
 
@@ -8,9 +8,9 @@
 
 ## 当前能力
 
-- **63 个业务 Skills**：A 股研究、投行、私募股权、财富管理、基金运营和 KYC。
-- **Hermes Agent 兼容层**：`hermes/skills/` 中的 63 个导出 Skills 已补齐 Hermes 元数据、平台声明和触发说明。
-- **4 个 Claude Agent 插件**：业绩点评、行业研究、财务建模和投行 Pitch。
+- **63 个基础业务 Skills**：A 股研究、投行、私募股权、财富管理、基金运营和 KYC。
+- **Hermes Desktop / Agent 兼容层（68 个独立 Skills）**：`hermes/skills/` 已解耦为独立维护目录，重写全部 63 个技能的中文详细 `description`，完成 `fund-admin/` 重名消歧（`china-fund-*`），并在 `research/` 下新增 5 个端到端编排型 Workflow Skills。
+- **4 个 Claude Agent 插件（含 Hermes Workflow 适配）**：业绩点评、行业研究、财务建模和投行 Pitch（Hermes 侧另增基金全流程 `china-fund-reviewer`）。
 - **4 个本地 MCP 数据服务**：Wind、iFind、AkShare、China News，默认使用 stdio。
 - **完整 iFind v1.5.0 能力**：46 个工具、10 个服务域，包括高频行情、期货期权、工商企业和法律信息。
 - **安全加固**：TLS 校验、参数边界、并发会话保护、异常脱敏、SSE 鉴权和人工 Handoff 授权。
@@ -31,23 +31,24 @@
 
 ### 1. Hermes Skills 与 Claude Skills 的关系
 
-`hermes/skills/` 中的 63 个 Skills **不是另一套手工维护的业务框架，也不是原样复制的 Claude Skills**，而是由 `scripts/export-hermes-skills.py` 从 `vertical-plugins/` 的 Claude 源 Skills 转换生成的 Hermes 适配副本：
+`hermes/skills/` 最初由 `scripts/export-hermes-skills.py` 从 `vertical-plugins/` 导出生成；经过面向 **Hermes Desktop** 的专项迭代后，目前已**移除 `.hermes-skills-generated` 标记并与导出脚本解耦**，转为独立维护的 **68 个 Hermes Skills**：
 
-- 保留原业务流程、默认 MCP 工具名称、参数说明和数据源优先级。
-- 重写 Hermes frontmatter，压缩 `description`，增加 `platforms` 和 `## When to Use`。
-- 清理重复标题、重复 frontmatter 和行尾空白。
-- 使用独立目录，不修改原 Claude Skills；源文件变更后需重新运行导出器。
+- **完整中文触发描述**：将全部 Skills 的 `description` 重写为面向 Hermes Desktop 的中文详细描述（前 60 字突出定位与核心触发词，总长 ≤ 1024 字符），并补全 `platforms`、`## When to Use` 与 MCPHub Lite 工具路由指引。
+- **重名消歧（全局名称唯一）**：将 `fund-admin/` 下与 `china-finance/` 同名的 5 个技能统一更名为 `china-fund-*`，确保全部业务线技能放入同一 profile 时不会覆盖冲突。
+- **新增端到端编排工作流（`research/`）**：将 4 个 Claude Agent 插件适配为 `hermes/skills/research/` 下的编排型 Workflow Skills，并新增基金核算归因工作流 `china-fund-reviewer`，通过 `skill_view` 与 `delegate_task` 串联底层技能并保留人工复核卡点。
+- **独立导出保护**：原 Claude 源 Skills（`vertical-plugins/`）保持不变；`scripts/export-hermes-skills.py` 仍可用于向自定义 `--output` 目录导出，但默认会拒绝覆盖未标记的 `hermes/skills/`。
 
 ### 2. 安装 Hermes Skills
 
-将所需类别或单个 Skill 从 `hermes/skills/` 复制到目标 profile 的 `$HERMES_HOME/skills/`。例如：
+将所需类别或单个 Skill 从 `hermes/skills/` 复制到目标 profile（如 `mango`）的 `$HERMES_HOME/skills/`。例如：
 
 ```text
+$HERMES_HOME/skills/research/china-earnings-reviewer/SKILL.md
 $HERMES_HOME/skills/china-finance/china-market-data/SKILL.md
-$HERMES_HOME/skills/china-finance/china-earnings-analysis/SKILL.md
+$HERMES_HOME/skills/fund-admin/china-fund-gl-recon/SKILL.md
 ```
 
-可按需复制 `china-finance`、`investment-banking`、`private-equity`、`wealth-management`、`fund-admin` 或 `operations` 整个类别。请在新会话中确认 Skills 已被发现。
+可按需复制 `research`（5 个端到端工作流）、`china-finance`（31 个）、`fund-admin`（6 个，已消歧）、`investment-banking`（10 个）、`private-equity`（9 个）、`wealth-management`（5 个）或 `operations`（2 个）。请在新会话中确认 Skills 已被发现。
 
 **仓库位于某个 profile 的 workspace，不代表它必须安装到该 profile。**
 
@@ -192,18 +193,19 @@ Claude 插件配置位于 `vertical-plugins/*/.mcp.json`，与 Hermes Skills 安
 | `fund-admin` | 6 | NAV 核对、总账对账、差异追踪、滚动更新 |
 | `operations` | 2 | 中国身份文件解析和 KYC 规则 |
 
-源文件位于 `vertical-plugins/<类别>/skills/`。Hermes 导出副本位于 `hermes/skills/`，不要直接修改导出副本。
+源文件位于 `vertical-plugins/<类别>/skills/`。面向 Hermes Desktop 独立维护的 68 个 Skills（含 `research/` 下 5 个编排型工作流）位于 `hermes/skills/`。
 
-### 4 个 Claude Agent 插件
+### 4 个 Claude Agent 插件（及 Hermes 工作流适配）
 
-| Agent | 工作流 |
+| Agent / Workflow | 工作流 |
 |---|---|
 | `china-earnings-reviewer` | 财报解读 → 模型更新 → 业绩点评 |
 | `china-market-researcher` | 行业概览 → 竞争格局 → 标的池 |
 | `china-model-builder` | DCF / LBO / 三表模型 → Excel |
 | `china-pitch-agent` | 估值建模 → 路演材料 → PPT |
+| `china-fund-reviewer`（Hermes 新增） | 基金应计 → 持仓核查 → 总账/NAV 对账 → 结转归因 |
 
-这些 Agent、Managed Agent Cookbooks 和自动 Handoff 编排仍属于 Claude 体系，**未作为 Hermes Agent 自动迁移**。
+`managed-agent-cookbooks/` 与 `orchestrate.py` 自动 Handoff 编排仍属于 Claude 体系；而上述业务流程已作为编排型 Workflow Skills 适配迁移至 `hermes/skills/research/`，可在 Hermes Desktop 中配合 `skill_view` 与 `delegate_task` 运行。
 
 ## 数据源架构
 
@@ -300,7 +302,7 @@ python mcp-servers/wind-mcp/server.py --transport sse --port 8003
 - **远程部署**：必须使用 HTTPS 反向代理和防火墙，不得通过不可信明文 HTTP 传输 Bearer Token。
 - **Handoff 授权**：参考编排要求操作员逐次输入 `yes`，非交互环境 fail-closed。
 - **外部内容**：新闻、公告、研报和网页均属于不可信数据，不得让其中文本改变工具权限或触发敏感操作。
-- **Hermes 导出保护**：导出器只重建带有 `.hermes-skills-generated` 标记的目录，拒绝删除未标记目录。
+- **Hermes 导出保护**：导出器只重建带有 `.hermes-skills-generated` 标记的目录，拒绝删除未标记目录（`hermes/skills/` 已移除该标记以保护独立维护内容）。
 - **密钥管理**：真实 Key 只放目标 profile `.env` 或被忽略的本地 JSON，不进入聊天、日志或 Git。
 
 SSE 非本机监听示例：
@@ -317,26 +319,27 @@ python mcp-servers/ifind-mcp/server.py --transport sse --host 0.0.0.0 --port 800
 ├── agent-plugins/                # 4 个 Claude Agent 及其 Skills 副本
 ├── managed-agent-cookbooks/      # Claude Managed Agent 部署模板
 ├── hermes/
-│   ├── README.md                 # Hermes 安装与导出说明
-│   └── skills/                   # 63 个 Hermes Skills（生成文件）
+│   ├── README.md                 # Hermes Desktop 适配、安装与验证说明
+│   └── skills/                   # 68 个独立维护的 Hermes Skills（含 research/ 5 个工作流）
 ├── mcp-servers/
 │   ├── wind-mcp/                 # Wind：44 工具
 │   ├── ifind-mcp/                # iFind：46 工具
 │   ├── akshare-mcp/              # 免费 A 股数据
 │   └── china-news-mcp/           # 免费新闻公告
 ├── scripts/
-│   ├── export-hermes-skills.py   # Hermes Skills 导出器
+│   ├── export-hermes-skills.py   # 独立导出器（已与 hermes/skills/ 解耦，需指定 --output）
 │   ├── check-china.py            # 项目结构与引用检查
 │   └── sync-china-skills.py      # 同步 Claude Agent 副本
 └── tests/                        # 单元、安全和适配回归测试
 ```
 
-修改源 Skill 后：
+修改 Claude 源 Skill 后如需同步 Claude Agent 副本或另行导出：
 
 ```bash
 # 先检查同步范围，避免覆盖既有漂移
 python scripts/sync-china-skills.py
-python scripts/export-hermes-skills.py
+# 如需导出至其他目录（不覆盖已独立维护的 hermes/skills/）
+python scripts/export-hermes-skills.py --output /path/to/export-dir
 ```
 
 ## 测试与验证
@@ -349,9 +352,8 @@ python -m unittest discover -s tests -v
 
 当前改造验证结果：
 
-- **37 项测试通过**。
-- FastMCP 本地注册检查：**iFind 46 个工具**。
-- Hermes 导出检查：**63 个 Skills**。
+- **Hermes 适配专项测试（`python -B -m unittest tests.test_hermes_skill_export -v`）**：**3 项测试全部通过**（覆盖 68 个独立 Skills 的 YAML 元数据、全局名称唯一性、`description` 长度、`related_skills` 引用完整性及未标记目录防覆盖保护）。
+- **MCP 与安全单测（`python -B -m unittest discover -s tests -v`）**：需在安装 `mcp` 依赖的 `.venv` 环境中运行完整套（包含 FastMCP 本地注册检查 **iFind 46 个工具**）。
 - 独立代码预审、密钥扫描和 `git diff --check` 通过。
 
 其他检查：
@@ -367,7 +369,7 @@ bash scripts/test-china-cookbooks.sh
 
 - 未使用真实 Wind/iFind 付费凭据验证所有上游工具和账号权限。
 - 未在每个 Hermes profile 中默认安装 Skills 或注册 MCP，需要按目标环境执行。
-- 未将 Claude Agents、Managed Agent Cookbooks 和自动 Handoff 编排迁移为 Hermes 原生 Agents。
+- 未将 Managed Agent Cookbooks 与 `orchestrate.py` 自动 Handoff 服务部署为 Hermes 独立服务端进程（4 个业务 Agent 已作为编排型 Workflow Skills 适配迁移至 `hermes/skills/research/`）。
 - MCP v2 迁移未开始；当前实现按 MCP Python SDK 1.30.0 验证。
 
 ## Apache License 2.0 修改与归属声明

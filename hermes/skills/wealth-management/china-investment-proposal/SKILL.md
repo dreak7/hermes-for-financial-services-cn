@@ -1,6 +1,6 @@
 ---
 name: china-investment-proposal
-description: A-share workflow: china-investment-proposal.
+description: "中国财富管理客户个性化投资建议书（Investment Proposal）撰写工具。当用户要求“撰写客户投资建议书”“定制A股与公募/固收+资产配置方案”“设计建仓节奏与乐观/中性/悲观收益情景”时使用。围绕客户目标与R1-R5风险承受能力，结合市场分位与行业超配/低配观点给出股债基另类配置比例与具体标的推荐，制定一次性/分批/定投建仓计划及适当性风险揭示，输出含签字栏的完整建议书。"
 platforms: [linux, macos, windows]
 ---
 

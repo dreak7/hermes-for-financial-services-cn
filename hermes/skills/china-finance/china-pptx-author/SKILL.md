@@ -1,6 +1,6 @@
 ---
 name: china-pptx-author
-description: A-share workflow: china-pptx-author.
+description: "参数化A股上市公司投资分析与路演PPT自动生成引擎。当用户要求“为某只A股自动生成投资分析PPT”“制作路演PPTX文件”或“PowerPoint [company/ticker]”时使用。通过公司名与6位A股代码驱动，实时从Wind/iFinD/AkShare拉取行情、三表与同行估值数据（严禁硬编码），用matplotlib绘制营收趋势、盈利能力与同业PE/PB估值图表，并调用scripts/generate_a_share_ppt.py输出12页标准中文路演PPTX。"
 platforms: [linux, macos, windows]
 ---
 
@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 
 ## When to Use
 
-- >
+- Generic PowerPoint authoring skill for A-share investment analysis and pitch decks. Creates professional 路演PPT / 投资分析PPT for any A-share company using live data from iFind MCP (Tier-1) and AkShare MCP (Tier-2 fallback) tools. All company-specific values are parameterized — never hardcoded. Triggers on "A股PPT制作", "投资PPT", "制作PPT", "路演PPT", "pitch deck", "PowerPoint [company/ticker]", or any request to create slides for a Chinese stock. When invoked, use the `generate_a_share_ppt` script with --company and --ticker args.
 
 ## Tool Routing (MCPHub Lite)
 

@@ -1,10 +1,10 @@
 ---
-name: china-variance-commentary
-description: A-share workflow: china-variance-commentary.
+name: china-fund-variance-commentary
+description: "中国基金产品净值表现分析、业绩归因与持仓变动点评撰写工具。当用户要求“写基金业绩点评”“分析基金超额收益与Brinson归因”“点评重仓股贡献与组合风险指标”时使用。对照沪深300/创业板指/中债综合指数等合同基准，开展资产配置、个股选择与交互效应归因及分行业归因，统计前十大贡献/拖累股、波动率/最大回撤/VaR/Alpha/Beta与调仓变动，输出8章专业基金业绩点评报告。"
 platforms: [linux, macos, windows]
 ---
 
-# china-variance-commentary
+# china-fund-variance-commentary
 
 ## When to Use
 

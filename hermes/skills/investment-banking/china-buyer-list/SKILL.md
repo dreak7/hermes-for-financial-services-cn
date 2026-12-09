@@ -1,6 +1,6 @@
 ---
 name: china-buyer-list
-description: A-share workflow: china-buyer-list.
+description: "中国A股卖方并购（Sell-side M&A）潜在战略买方与财务买方筛选名单构建工具。当用户要求“整理潜在收购方名单”“筛选A股战略买家和PE并购基金”“做买方优先级排序”或“buyer list China”时使用。覆盖央企/地方国企、行业龙头与民企巨头、美元/人民币PE基金、国家级产业基金及国资平台，从战略协同、资金实力、历史并购及反垄断/国资挂牌/外资审查风险4维打分，输出Tier 1-3分层的潜在买家名单。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-deal-tracker
-description: A-share workflow: china-deal-tracker.
+description: "中国A股投行并购重组交易全流程进度跟踪与里程碑管理工具。当用户要求“跟踪并购交易进度”“管理卖方M&A里程碑与周报”“监控反垄断/国资评估等审批节点”或“deal tracker China”时使用。覆盖委托签约、Teaser/NDA/IOI、管理层会议、尽调、FBO、排他谈判、SPA签署、SAMR反垄断/国资委审批到交割的12个阶段，管理Action Items、关键Deadline预警及停牌/内幕信息合规提示，输出交易周报与Pipeline总览。"
 platforms: [linux, macos, windows]
 ---
 

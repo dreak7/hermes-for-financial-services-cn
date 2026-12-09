@@ -1,6 +1,6 @@
 ---
 name: china-comps
-description: A-share workflow: china-comps.
+description: "A股可比公司快速筛选与相对估值对比工具。当用户要求“拉A股可比公司估值表”“对比同行PE/PB/PS”“做行业comps速查”时使用（若需完整8步估值区间与溢折价归因请用china-comps-analysis）。基于东方财富行业分类获取同业标的，通过Wind/iFinD/AkShare抓取市值、PE(TTM)、PB、PS、EV/EBITDA与股息率，按市值排序并标记>2倍标准差离群值，提示A股涨跌停、流通市值与AH溢价等本地口径差异。"
 platforms: [linux, macos, windows]
 ---
 

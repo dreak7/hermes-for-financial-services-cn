@@ -1,6 +1,6 @@
 ---
 name: china-cim-builder
-description: A-share workflow: china-cim-builder.
+description: "中国A股卖方并购保密信息备忘录（CIM）结构化编写工具。当用户要求“撰写A股并购CIM”“编写保密信息备忘录/项目募集说明书”“整理目标公司给潜在买方的深度介绍”时使用。支持Full CIM（50-100页）与Summary CIM，基于Wind/iFinD/AkShare/巨潮/企查查数据构建交易概述、公司与股权架构（实控人/一致行动人）、行业竞争、CAS财务分析、可比与DCF估值及关联交易/质押/担保合规披露等8大核心章节。"
 platforms: [linux, macos, windows]
 ---
 

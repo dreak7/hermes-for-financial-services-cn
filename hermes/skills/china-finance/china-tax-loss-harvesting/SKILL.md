@@ -1,6 +1,6 @@
 ---
 name: china-tax-loss-harvesting
-description: A-share workflow: china-tax-loss-harvesting.
+description: "中国A股及国内投资组合税务亏损抵扣（Tax-Loss Harvesting）与年末税务优化工具。当用户要求“做A股税务亏损抵扣”“优化组合年末税务与换仓成本”“评估股息红利税与买卖印花税影响”时使用。结合中国证券税收现行规则（股票买卖价差暂免、股息红利持股期限差异税率20%/10%/免征、卖方0.05%印花税及无明确Wash Sale下的30天替代建议），筛选浮亏仓位、测算税盾并制定年末换仓执行清单。"
 platforms: [linux, macos, windows]
 ---
 

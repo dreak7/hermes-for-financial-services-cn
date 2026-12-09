@@ -1,6 +1,6 @@
 ---
 name: china-merger-model
-description: A-share workflow: china-merger-model.
+description: "中国A股并购交易增厚/稀释（Accretion/Dilution）与合并后果财务建模工具。当用户要求“搭建A股并购模型”“测算并购对EPS/现金EPS/ROIC的增厚或稀释”“分析股权/资产收购税务与业绩承诺影响”时使用。对比CAS商誉、25%/15%税率、0.05%印花税、资产收购增值税/契税、业绩承诺对赌（Earnout）、定增锁定期及SAMR审查等本土规则，构建Sources & Uses、备考三表、协同效应与Bear/Base/Bull情景测算模型。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-ai-readiness
-description: A-share workflow: china-ai-readiness.
+description: "中国PE被投企业及A股公司AI转型就绪度（AI Readiness）评估工具。当用户要求“评估公司AI就绪度”“诊断企业数据基建与ERP/MES系统基础”“制定AI落地路线图与PE价值创造评估”时使用。从数据积累与打通（用友/金蝶/SAP等系统）、云与IT架构、算法数据人才、业务流程AI场景ROI及行业标杆对标入手，结合国内大模型/云厂商生态与《数据安全法》《PIPL》合规要求，输出三阶段AI路线图与估值提升评估。"
 platforms: [linux, macos, windows]
 ---
 

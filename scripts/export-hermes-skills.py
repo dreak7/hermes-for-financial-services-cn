@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 MARKER = ".hermes-skills-generated"
 PROFILES = ("standard", "mcphub-lite")
+MAX_DESCRIPTION_LENGTH = 1024
 
 MCPHUB_LITE_ROUTING_BLOCK = """
 ## Tool Routing (MCPHub Lite)
@@ -29,19 +30,47 @@ This skill is exported for **MCPHub Lite** (`stdio` gateway). Whenever instructi
 """.format()
 
 
+def _extract_description(frontmatter: str, name: str) -> str:
+    """Extract single-line or folded/literal multiline description from YAML frontmatter."""
+    lines = frontmatter.splitlines()
+    for idx, line in enumerate(lines):
+        if not line.startswith("description:"):
+            continue
+        raw = line.split(":", 1)[1].strip()
+        if raw in (">", ">-", "|", "|-"):
+            collected: list[str] = []
+            for next_line in lines[idx + 1:]:
+                if next_line.startswith((" ", "\t")):
+                    collected.append(next_line.strip())
+                elif not next_line.strip():
+                    continue
+                else:
+                    break
+            raw = " ".join(collected).strip()
+        if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in ('"', "'"):
+            raw = raw[1:-1]
+        if raw:
+            return " ".join(raw.split())
+    raise ValueError(f"{name}: missing description")
+
+
+def _yaml_quote(value: str) -> str:
+    """Quote a YAML scalar safely on one line."""
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
 def convert_skill(text: str, name: str, profile: str = "standard") -> str:
     if profile not in PROFILES:
         raise ValueError(f"Unsupported profile: {profile}. Expected one of: {', '.join(PROFILES)}")
     match = FRONTMATTER.match(text)
     if not match:
         raise ValueError(f"{name}: invalid frontmatter")
-    source_description = re.search(r"^description:\s*(.+)$", match.group(1), re.MULTILINE)
-    if not source_description:
-        raise ValueError(f"{name}: missing description")
+    source_desc = _extract_description(match.group(1), name)
 
-    description = f"A-share workflow: {name}."
-    if len(description) > 60:
-        raise ValueError(f"{name}: Hermes description exceeds 60 characters")
+    description = source_desc
+    if len(description) > MAX_DESCRIPTION_LENGTH:
+        description = description[: MAX_DESCRIPTION_LENGTH - 3].rstrip() + "..."
     body = text[match.end():]
     body = re.sub(rf"\A\s*# {re.escape(name)}\n", "", body, count=1)
     body = re.sub(
@@ -52,9 +81,9 @@ def convert_skill(text: str, name: str, profile: str = "standard") -> str:
     )
     routing_section = MCPHUB_LITE_ROUTING_BLOCK if profile == "mcphub-lite" else ""
     converted = (
-        f"---\nname: {name}\ndescription: {description}\n"
+        f"---\nname: {name}\ndescription: {_yaml_quote(description)}\n"
         "platforms: [linux, macos, windows]\n---\n\n"
-        f"# {name}\n\n## When to Use\n\n- {source_description.group(1)}\n"
+        f"# {name}\n\n## When to Use\n\n- {source_desc}\n"
         f"{routing_section}"
         f"{body}"
     )

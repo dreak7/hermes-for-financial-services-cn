@@ -1,6 +1,6 @@
 ---
 name: china-sector-overview
-description: A-share workflow: china-sector-overview.
+description: "A股行业与赛道深度研究报告（Sector Overview）编写工具。当用户要求“写A股行业深度报告”“分析白酒/半导体/新能源/医药等赛道格局”“梳理产业链政策与板块估值”时使用。结合申万/中信/东方财富行业分类与国家统计局/行业协会数据，分析市场规模与CR5/CR10集中度、产业链玩家对比、行业PE/PB历史分位、部委产业政策（双碳/集采/国产替代）及长期/周期驱动，输出8章卖方行业深度报告与选股建议。"
 platforms: [linux, macos, windows]
 ---
 

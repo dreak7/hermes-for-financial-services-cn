@@ -1,6 +1,6 @@
 ---
 name: china-catalyst-calendar
-description: A-share workflow: china-catalyst-calendar.
+description: "A股投资催化剂与重大事件日历追踪工具。当用户要求“整理A股催化剂日历”“查财报披露时间表”“跟踪解禁/政策/业绩预告窗口”或“upcoming catalysts”时使用。覆盖业绩预告与季报/中报/年报窗口、央行MLF/LPR与国新办/部委政策（如集采）、限售股解禁/增减持/回购/并购停牌、行业展会及PMI/CPI/社融宏观数据，支持JSON结构化建档、Critical-Low四级优先级排序及周/月度日历与会前准备输出。"
 platforms: [linux, macos, windows]
 ---
 

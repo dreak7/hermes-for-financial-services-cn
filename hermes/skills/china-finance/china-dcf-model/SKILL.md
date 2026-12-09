@@ -1,6 +1,6 @@
 ---
 name: china-dcf-model
-description: A-share workflow: china-dcf-model.
+description: "A股DCF估值模型速查入口与参数基准指南（china-dcf的快捷别名）。当用户要求“查A股DCF参数基准”“快速做现金流折现流程”或“DCF model China”时使用，完整建模细节可联动china-dcf。提供中美DCF核心参数对照（10年期国债Rf、6-8%ERP、25%/15%税率、3-4%永续增速）、7步快速估值计算路径、增值税/单位/高新税率常见误区纠偏及交付前质检清单。"
 platforms: [linux, macos, windows]
 ---
 

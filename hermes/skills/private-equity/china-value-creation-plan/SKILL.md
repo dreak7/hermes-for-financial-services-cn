@@ -1,6 +1,6 @@
 ---
 name: china-value-creation-plan
-description: A-share workflow: china-value-creation-plan.
+description: "中国PE被投企业投后价值提升计划（Value Creation Plan）与投后百日规划工具。当用户要求“制定投后价值提升计划”“编写交割后100天行动方案”“测算3年EBITDA桥梁与管理层激励机制”时使用。对比标杆诊断营收/毛利/营运资本差距，聚焦精益运营、渠道下沉、数字化ERP、并购整合与国际化10大杠杆，落地100天速赢方案、3年季度路线图、EBITDA价值瀑布模型及ESOP/跟投/VAM对赌治理架构。"
 platforms: [linux, macos, windows]
 ---
 

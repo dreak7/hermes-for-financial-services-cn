@@ -1,6 +1,6 @@
 ---
 name: china-comps-analysis
-description: A-share workflow: china-comps-analysis.
+description: "A股可比公司深度估值分析与目标价推导流程。当用户要求“做完整A股可比公司分析”“推导可比估值目标价区间”“分析同业估值溢价/折价原因”或“trading comps”时使用。按同业/市值/营收/商业模式筛选8-15家A股可比公司，计算PE/PB/PS/EV/EBITDA/PEG（提示扣非净利润与排除ST/亏损陷阱），结合国企折价、龙头与北向重仓溢价规律剖析离群值，输出标准Comps对比表、估值区间与投资建议。"
 platforms: [linux, macos, windows]
 ---
 

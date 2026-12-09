@@ -1,6 +1,6 @@
 ---
 name: china-client-review
-description: A-share workflow: china-client-review.
+description: "中国财富管理客户定期回访与面谈会议（Client Review）筹备工具。当用户要求“准备高净值客户回访会议”“整理客户风险等级(C1-C5)与业绩归因话术”“应对客户亏损或赎回焦虑”时使用。基于客户风险画像与组合表现生成5步会议议程、近况异动与分红税务个性化谈资、市场展望简报及按保守/稳健/进取/专业型客户定制的沟通策略与待办清单，严格落实适当性与冷静期合规提示。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-gl-recon
-description: A-share workflow: china-gl-recon.
+description: "A股企业总账（GL）与科目余额表全流程核对调节工具。当用户要求“核对A股企业总账”“做银行/应收/应付/存货/固定资产/税务调节表”“检查科目余额表”或“GL reconciliation China”时使用。依据中国会计科目编码体系（1001-5999），逐项核对银行存款（含在途/未达账项）、应收账龄与坏账、应付账款、存货盘点、固定资产折旧、社保个税、增值税及未分配利润年末结转勾稽，输出调节表与调账建议。"
 platforms: [linux, macos, windows]
 ---
 

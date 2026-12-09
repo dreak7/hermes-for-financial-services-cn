@@ -1,10 +1,10 @@
 ---
-name: china-break-trace
-description: A-share workflow: china-break-trace.
+name: china-fund-break-trace
+description: "中国基金持仓底层资产财务质量与合规异常核查（Break Trace）工具。当用户要求“核查基金重仓股质量”“排查基金持仓财务/流动性/退市风险”“做基金持仓合规检查”或“forensic fund analysis”时使用。结合基金季报/年报持仓与Wind/iFinD/AkShare底层公司财报，筛查前十大与单票集中度（<50%/<10%）、停牌/ST/退市风险、底层公司造假与质押红旗，对照基金合同投资范围输出风险持仓核查报告。"
 platforms: [linux, macos, windows]
 ---
 
-# china-break-trace
+# china-fund-break-trace
 
 ## When to Use
 

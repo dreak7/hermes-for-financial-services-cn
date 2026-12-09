@@ -1,6 +1,6 @@
 ---
 name: china-deal-sourcing
-description: A-share workflow: china-deal-sourcing.
+description: "中国PE/VC及并购机构投资项目挖掘（Deal Sourcing）与初筛评估工具。当用户要求“挖掘中国市场投资项目”“按赛道/阶段筛选A股或Pre-IPO标的”“撰写项目初筛简报”或“deal sourcing China”时使用。融合市场行情扫描、产业链价值图谱与券商/FA/产业/招商渠道，覆盖主板/科创板/北交所/Pre-IPO项目，从TAM、增速、壁垒与Why this/Why now/How to win评估打分，输出标准项目初筛报告与跟踪Pipeline。"
 platforms: [linux, macos, windows]
 ---
 

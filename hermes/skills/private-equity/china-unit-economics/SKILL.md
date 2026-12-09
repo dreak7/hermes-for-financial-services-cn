@@ -1,6 +1,6 @@
 ---
 name: china-unit-economics
-description: A-share workflow: china-unit-economics.
+description: "中国消费、SaaS、电商及平台类企业单元经济模型（Unit Economics）与同期群分析工具。当用户要求“测算中国企业单位经济模型”“计算LTV/CAC与回本周期”“做电商GMV/Take Rate或客户留存Cohort分析”时使用。针对中国渠道生态（抖音/小红书投放、私域、直播带货、经销商与补贴依赖）及行业基准，构建单客贡献、LTV/CAC、NRR/GRR与Cohort留存测算模型，开展敏感性分析并给出扩张或整改建议。"
 platforms: [linux, macos, windows]
 ---
 

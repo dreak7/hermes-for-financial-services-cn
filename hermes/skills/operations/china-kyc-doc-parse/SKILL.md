@@ -1,6 +1,6 @@
 ---
 name: china-kyc-doc-parse
-description: A-share workflow: china-kyc-doc-parse.
+description: "中国金融机构KYC客户身份证明文件解析、字段提取与合规校验工具。当用户要求“解析中国身份证/营业执照/护照/港澳台通行证”“提取统一社会信用代码”“校验18位身份证校验码与有效期”时使用。支持居民身份证（含出生日期/性别/行政区划码与Mod 11校验位）、营业执照18位统一社会信用代码、护照及居留许可的字段抽取与格式归一化，结合反洗钱（AML）受益所有人与客户类型清单完成证件核验。"
 platforms: [linux, macos, windows]
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: china-datapack-builder
-description: A-share workflow: china-datapack-builder.
+description: "A股投行并购尽调与投委会（IC）专业数据包（Data Pack）制作工具。当用户要求“制作A股投行数据包”“整理并购尽调财务与公司治理底稿”“搭建多Tab尽调Excel数据包”时使用。整合巨潮年报、企查查股权及Wind/iFinD/AkShare数据，统一人民币单位与合并口径，涵盖摘要、3-5年CAS三表、分部运营、盈利质量（非经常性损益/政府补助）、资产负债、同业估值、并购历史与治理风险，输出11页标准化Excel数据包。"
 platforms: [linux, macos, windows]
 ---
 

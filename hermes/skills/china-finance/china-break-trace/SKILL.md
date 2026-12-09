@@ -1,6 +1,6 @@
 ---
 name: china-break-trace
-description: A-share workflow: china-break-trace.
+description: "A股上市公司财务舞弊排查与盈利质量法证核查工具。当用户要求“排查财务异常”“财务造假/舞弊识别”“查盈利质量”“关联交易/资金占用核查”或“forensic analysis China”时使用。聚焦收入质量、非经常性损益与政府补助依赖、OCF/净利润背离、存贷双高与商誉/其他应收款异常、中国版Beneish M-Score指标、审计意见及交易所问询函/处罚信号，系统输出风险评分与证据核查报告。"
 platforms: [linux, macos, windows]
 ---
 

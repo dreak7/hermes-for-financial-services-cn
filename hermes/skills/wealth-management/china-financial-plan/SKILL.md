@@ -1,6 +1,6 @@
 ---
 name: china-financial-plan
-description: A-share workflow: china-financial-plan.
+description: "中国家庭与个人全生命周期综合财务规划（Financial Plan）编制工具。当用户要求“做家庭全面理财规划”“测算退休养老金缺口与子女教育金”“设计医保/重疾/寿险保障与个税专项附加扣除方案”时使用。结合中国社保养老与住房公积金制度、国内/海外教育成本及国内理财/国债/A股/基金产品收益特征，完成收支现金流、资产负债表、退休与教育金测算、大类资产配置、3-6月应急金及保险税务优化方案。"
 platforms: [linux, macos, windows]
 ---
 

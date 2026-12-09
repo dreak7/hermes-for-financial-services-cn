@@ -1,6 +1,6 @@
 ---
 name: china-model-update
-description: A-share workflow: china-model-update.
+description: "A股现有财务模型随新财报、管理层指引或宏观假设变动的增量更新工具。当用户要求“把最新季报/年报数据更新进模型”“刷新业绩预测与目标价”“记录模型版本变更”或“update model”时使用。从Wind/iFinD/AkShare/巨潮拉取Q1/中报/Q3/年报及业绩预告，验证季度加总与LTM勾稽，前滚预测与WACC参数，按阈值标注重大变动（如营收±5%、净利±10%、毛利率±100bps）并输出模型更新备忘录。"
 platforms: [linux, macos, windows]
 ---
 

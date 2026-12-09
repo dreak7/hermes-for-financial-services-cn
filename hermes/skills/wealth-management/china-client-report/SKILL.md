@@ -1,6 +1,6 @@
 ---
 name: china-client-report
-description: A-share workflow: china-client-report.
+description: "中国财富管理高净值客户定期持仓与业绩报告（Client Report）生成工具。当用户要求“生成客户资产配置与持仓报告”“写财富管理季报/月报”“对比沪深300/创业板指/中债基准做归因”时使用。汇总客户总资产与现金流，按A股/基金/债券/现金及消费科技等板块拆解收益贡献，结合北向资金与市场回顾撰写投研点评与调仓建议，并严格嵌入中国适当性管理与风险揭示声明输出正式客户报告。"
 platforms: [linux, macos, windows]
 ---
 

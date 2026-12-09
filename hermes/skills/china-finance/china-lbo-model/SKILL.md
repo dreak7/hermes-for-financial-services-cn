@@ -1,6 +1,6 @@
 ---
 name: china-lbo-model
-description: A-share workflow: china-lbo-model.
+description: "中国市场及A股标的杠杆收购（LBO）全流程财务建模工具。当用户要求“搭建中国LBO模型”“测算私有化或并购基金IRR/MOIC”“设计银团贷款与夹层融资结构”时使用。针对中国债务与监管环境适配（银行LPR银团贷款、3-5x典型杠杆、夹层融资、股权收购0.05%印花税、20-40%控制权溢价、A股退市私有化与SAMR反垄断审查），构建Sources & Uses、5年运营、债务偿还表及IRR/MOIC敏感性Excel模型。"
 platforms: [linux, macos, windows]
 ---
 
