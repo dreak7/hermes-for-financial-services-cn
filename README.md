@@ -40,15 +40,26 @@
 
 ### 2. 安装 Hermes Skills
 
-将所需类别或单个 Skill 从 `hermes/skills/` 复制到目标 profile（如 `mango`）的 `$HERMES_HOME/skills/`。例如：
+仓库 `hermes/skills/` 已按**方案 B** 直接组织好目录：全部 66 个投研分析与编排技能均位于 `hermes/skills/research/` 下（含 5 个端到端 Workflow 与 5 大分析业务线子目录），2 个 KYC/AML 技能位于 `hermes/skills/operations/`。
+
+对于投研专属 profile（如 `mango`），只需将 `hermes/skills/research/` **整目录直接复制**到 `$HERMES_HOME/skills/research/` 即可（如无需财富管理，复制后移除 `research/wealth-management/`）：
 
 ```text
-$HERMES_HOME/skills/research/china-earnings-reviewer/SKILL.md
-$HERMES_HOME/skills/china-finance/china-market-data/SKILL.md
-$HERMES_HOME/skills/fund-admin/china-fund-gl-recon/SKILL.md
+$HERMES_HOME/skills/
+└── research/
+    ├── china-earnings-reviewer/SKILL.md    # 5 个编排型 Workflow
+    ├── china-market-researcher/SKILL.md
+    ├── china-model-builder/SKILL.md
+    ├── china-pitch-agent/SKILL.md
+    ├── china-fund-reviewer/SKILL.md
+    ├── china-finance/                      # 31 个 A股投研与财务建模
+    ├── fund-admin/                         # 6 个（已消歧为 china-fund-*）
+    ├── investment-banking/                 # 10 个投行与并购
+    ├── private-equity/                     # 9 个 PE 尽调与投后
+    └── wealth-management/                  # 5 个财富管理（按需保留）
 ```
 
-可按需复制 `research`（5 个端到端工作流）、`china-finance`（31 个）、`fund-admin`（6 个，已消歧）、`investment-banking`（10 个）、`private-equity`（9 个）、`wealth-management`（5 个）或 `operations`（2 个）。请在新会话中确认 Skills 已被发现。
+> 请使用实体文件夹复制（不要用软链接/symlink），避免递归扫描跳过；`operations/`（2 个 KYC/AML 技能）可按需决定是否放入。请在新会话中确认 Skills 已被发现。
 
 **仓库位于某个 profile 的 workspace，不代表它必须安装到该 profile。**
 
@@ -320,7 +331,7 @@ python mcp-servers/ifind-mcp/server.py --transport sse --host 0.0.0.0 --port 800
 ├── managed-agent-cookbooks/      # Claude Managed Agent 部署模板
 ├── hermes/
 │   ├── README.md                 # Hermes Desktop 适配、安装与验证说明
-│   └── skills/                   # 68 个独立维护的 Hermes Skills（含 research/ 5 个工作流）
+│   └── skills/                   # 68 个独立维护的 Hermes Skills（research/ 66 个 + operations/ 2 个）
 ├── mcp-servers/
 │   ├── wind-mcp/                 # Wind：44 工具
 │   ├── ifind-mcp/                # iFind：46 工具

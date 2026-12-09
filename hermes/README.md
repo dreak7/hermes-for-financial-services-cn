@@ -1,6 +1,6 @@
 # Hermes Agent 兼容层
 
-本目录包含面向 **Hermes Desktop / Hermes Agent** 独立维护的 **68 个 Hermes Skills**（63 个单点业务技能 + `research/` 下 5 个端到端编排型 Workflow Skills，其中 `fund-admin/` 5 个重名技能已重命名为 `china-fund-*` 以消除全局命名冲突）。原始 Claude 插件、四个 MCP 服务及默认数据接口均未修改。
+本目录包含面向 **Hermes Desktop / Hermes Agent** 独立维护的 **68 个 Hermes Skills**，已按**方案 B**完成物理目录结构重排：`hermes/skills/research/` 统一收口全部 66 个研究分析与编排技能（5 个端到端 Workflow Skills + 5 大分析业务线子目录），`hermes/skills/operations/` 保留 2 个 KYC/AML 技能。原始 Claude 插件、四个 MCP 服务及默认数据接口均未修改。
 
 ## 适配范围
 
@@ -10,29 +10,41 @@
 - **端到端工作流编排（`research/`）**：将原 4 个 Claude Agent 插件适配为编排型 Workflow Skills（`china-earnings-reviewer`、`china-market-researcher`、`china-model-builder`、`china-pitch-agent`），并新增基金全流程 `china-fund-reviewer`，支持按需 `skill_view` 与 `delegate_task` 串联底层技能及人工复核卡点。
 - **保留原有数据与路由体系**：保留 Wind、iFind、AkShare、China News 的工具说明、数据源优先级与 **MCPHub Lite** 工具路由块，不自动注册 MCP，不修改 MCPHub，不自动安装到任何 Hermes profile。
 
-## 目录结构（68 个 Skills）
+## 目录结构（68 个 Skills，方案 B）
 
-| 目录 | 数量 | 说明 |
-|---|---:|---|
-| `research/` | 5 | 端到端编排型 Workflow Skills（业绩点评、行研、财务建模、投行 Pitch、基金核算归因） |
-| `china-finance/` | 31 | A 股财报分析、三表/DCF/LBO/Comps 建模、晨会、Excel/PPT 等核心技能 |
-| `fund-admin/` | 6 | 基金净值核算、应计、对账、持仓核查、结转与归因（含 5 个 `china-fund-*` 消歧技能） |
-| `investment-banking/` | 10 | Pitch Deck、并购模型、CIM、Teaser、买方名单、数据包、交易跟踪 |
-| `private-equity/` | 9 | 尽调清单、管理层访谈、IC Memo、IRR/MOIC、投后监控、价值提升计划 |
-| `wealth-management/` | 5 | 客户报告、客户回访、家庭理财规划、投资建议书、组合再平衡 |
-| `operations/` | 2 | 中国身份文件解析与 KYC/AML 合规规则 |
+```text
+hermes/skills/
+├── research/                               # 共 66 个（5 个总控工作流 + 61 个分析技能）
+│   ├── china-earnings-reviewer/SKILL.md    # 业绩点评工作流
+│   ├── china-market-researcher/SKILL.md    # 行业研究工作流
+│   ├── china-model-builder/SKILL.md        # 财务建模工作流
+│   ├── china-pitch-agent/SKILL.md          # 投行 Pitch 工作流
+│   ├── china-fund-reviewer/SKILL.md        # 基金核算归因工作流
+│   ├── china-finance/                      # 31 个 A股投研与财务建模基础技能
+│   ├── fund-admin/                         # 6 个基金核算与归因技能（含 5 个 china-fund-*）
+│   ├── investment-banking/                 # 10 个投行并购与材料技能
+│   ├── private-equity/                     # 9 个 PE 尽调与投后技能
+│   └── wealth-management/                  # 5 个财富管理技能
+└── operations/                             # 共 2 个（中国身份文件解析与 KYC/AML 规则）
+```
 
 ## 安装 Skills
 
-将所需类别或单个 Skill 目录复制到目标 profile（例如 `mango`）的 `$HERMES_HOME/skills/`。例如：
+由于仓库 `hermes/skills/` 本身已按**方案 B** 整理完毕，面向投研专属 profile（例如 `mango`）安装时，只需**直接复制整个 `hermes/skills/research/` 目录**到 `$HERMES_HOME/skills/research/` 即可（如不需要财富管理，可在复制后删去 `research/wealth-management/`；如需 KYC/AML 能力，再额外复制 `operations/`）：
 
 ```text
-$HERMES_HOME/skills/research/china-earnings-reviewer/SKILL.md
-$HERMES_HOME/skills/china-finance/china-market-data/SKILL.md
-$HERMES_HOME/skills/fund-admin/china-fund-gl-recon/SKILL.md
+$HERMES_HOME/skills/
+└── research/
+    ├── china-earnings-reviewer/SKILL.md
+    ├── ...
+    ├── china-finance/china-market-data/SKILL.md
+    ├── fund-admin/china-fund-gl-recon/SKILL.md
+    ├── investment-banking/...
+    ├── private-equity/...
+    └── wealth-management/...
 ```
 
-> 若你的目标 profile 专注于投研、建模、并购与基金研究，可按需复制 `research/`、`china-finance/`、`fund-admin/`、`investment-banking/`、`private-equity/`（以及按需 `wealth-management/`），不放入 `operations/`（KYC/AML）。若之前曾安装过旧版 `fund-admin/`，请先删除旧目录再复制新目录，避免残留重名文件夹。
+> 请使用实体文件夹复制（勿在 `skills/research/` 中使用软链接/symlink，以免 Windows/Python 环境下被递归扫描跳过）。若之前曾安装过旧版平行目录，请先清理目标 profile `skills/` 下的旧目录再复制。
 
 请在新会话中确认 Skills 已被发现。只有安装 Skills 不会让数据工具自动可用；需要实际取数时，仍须按照主 [README.md](../README.md) 配置对应 MCP 服务。本兼容层当前不执行该注册步骤。
 
@@ -53,4 +65,4 @@ python -B -m unittest tests.test_hermes_skill_export -v
 python -B -m unittest discover -s tests -v
 ```
 
-`tests/test_hermes_skill_export.py` 验证 68 个独立 Skills 的数量、YAML frontmatter 合法性、全局名称唯一性、`description` 长度（60 < len ≤ 1024）、`related_skills` 引用完整性及未标记目录防覆盖保护；上述验证不代表 MCP 注册或真实金融数据调用已完成。
+`tests/test_hermes_skill_export.py` 递归校验全部 68 个独立 Skills（`research/` 66 个 + `operations/` 2 个）的数量、YAML frontmatter 合法性、全局名称唯一性、`description` 长度（60 < len ≤ 1024）、`related_skills` 引用完整性及未标记目录防覆盖保护；上述验证不代表 MCP 注册或真实金融数据调用已完成。

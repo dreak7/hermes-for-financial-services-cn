@@ -42,8 +42,12 @@ class HermesSkillExportTests(unittest.TestCase):
             (HERMES_SKILLS_DIR / ".hermes-skills-generated").exists(),
             "hermes/skills/ should be standalone without .hermes-skills-generated",
         )
-        skills = sorted(HERMES_SKILLS_DIR.glob("*/china-*/SKILL.md"))
+        skills = sorted(HERMES_SKILLS_DIR.rglob("SKILL.md"))
         self.assertEqual(len(skills), 68)
+        research_skills = sorted((HERMES_SKILLS_DIR / "research").rglob("SKILL.md"))
+        operations_skills = sorted((HERMES_SKILLS_DIR / "operations").rglob("SKILL.md"))
+        self.assertEqual(len(research_skills), 66)
+        self.assertEqual(len(operations_skills), 2)
         available_names = {skill_file.parent.name for skill_file in skills}
         self.assertEqual(
             len(available_names),
