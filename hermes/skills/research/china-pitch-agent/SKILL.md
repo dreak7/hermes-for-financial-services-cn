@@ -20,12 +20,11 @@ metadata:
 
 This skill is exported for **MCPHub Lite** (`stdio` gateway). Whenever instructions below reference legacy flat tool names (`wind_*`, `ifind_*`, `mcp__ifind__*`, `mcp__akshare__*`, `get_quote`, `get_financials`, `get_historical_data`, `get_stock_info`, `get_stock_news`, `get_market_headlines`, etc.), **do not call those legacy names directly**. Route data requests through MCPHub Lite in priority order:
 
-1. **Tier 0 — Wind V3 (Primary)**:
-   - Call `wind_search_tools` with `{"question": "<natural language data need>", "top_k": 3}` to discover the exact `toolName` and `inputSchema`.
-   - Call `wind_call_tool` with `{"tool_name": "<toolName>", "arguments": {...}}` (pass `arguments` as a standard JSON object; the gateway handles Wind v3 serialization automatically).
-2. **Tier 1 — Hexin iFinD (Fallback when Wind is unavailable, unconfigured, or cooling down)**:
-   - Call `ifind_list_tools` with `{"domain": "<domain>"}` (`stock`, `fund`, `edb`, `news`, `bond`, `global_stock`, `index`, `future`, `enterprise`, `law`, `market`, `selfstock`, `help`).
-   - Call `ifind_call_tool` with `{"domain": "<domain>", "tool_name": "<tool_name>", "arguments": {...}}`.
+1. **Discover Financial Tool (`finance_discover`)**:
+   - Call `finance_discover` with `{"question": "<natural language data need>", "top_k": 3}` (and optional `"domain": "<domain>"` when targeting iFinD domains: `stock`, `fund`, `edb`, `news`, `bond`, `global_stock`, `index`, `future`, `enterprise`, `law`, `market`, `selfstock`, `help`; defaults to `stock`).
+   - The gateway automatically routes to the primary source (`wind`) first and falls back to `ifind` in the same call if the primary source is unconfigured, cooling down, or quota-exhausted, returning `active_source`, exact `tool_name`, and `inputSchema`.
+2. **Execute Financial Tool (`finance_execute`)**:
+   - Call `finance_execute` with `{"source": "<active_source>", "tool_name": "<tool_name>", "arguments": {...}}` (pass `"domain": "<domain>"` as well when `source` is `"ifind"`; pass `arguments` as a standard JSON object matching `inputSchema`).
 3. **Web & Announcement Fallback**:
    - Use `fallback_web_search`, `multi_web_search`, or `fallback_web_extract` for 巨潮资讯 filings, exchange announcements, or M&A precedent disclosures unavailable in Wind/iFinD.
 4. **Safety**:
